@@ -1,0 +1,39 @@
+body{
+    background-color: #FAF3E0;
+}
+h1{
+    color: #E65100;
+    font-size: 26px;
+    text-align: center;
+}
+.bocuc{
+    display: grid;
+    grid-template-columns: 220px 1fr ;
+    gap: 24px;
+}
+table{
+    width: 100%;
+    background-color: #FFFFFF;
+    border-collapse: collapse;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-color: #E0D6C2;
+    font-size: 17px;
+    font-weight: 520;
+}
+td:nth-child(1){
+    text-align: center;
+}
+th:nth-child(2){
+    text-align: left;
+}
+tbody tr:nth-child(even){
+    background-color: #FDF8EF;
+}
+thead{
+    background-color: #E65100;
+    color: #FFFFFF;
+    padding: 9px 12px;
+}
+th ,td{
+    border-bottom: 1px solid #E0D6C2;
+}

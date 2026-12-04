@@ -1,0 +1,27 @@
+.khung{
+    width: 860px;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15) ;
+    margin: 0 auto;
+}
+.bocuc{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+h1{
+    background-color: #C8102E;
+    color:#FFFFFF;
+    padding: 14px;
+    text-align: center;
+}
+.daiphu{
+    background-color: #FBE3E8;
+    color: #C8102E;
+    text-align: center;
+    font-weight: 700;
+    padding: 7px;
+}
+.phai img{
+    float:right ;
+    width: 150px;
+}
