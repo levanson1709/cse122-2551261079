@@ -1,0 +1,51 @@
+header{
+    color: #1668C1;
+}
+img{
+    width: 140px;
+}
+.bocuc{
+    display: grid;
+    grid-template-columns: 210px 1fr;
+}
+h2{
+    background-color:#1668C1;
+    color: white;
+    border-radius: 4px;
+    font-size: 20px;
+    font-weight: normal;
+}
+h3{
+    color:#1668C1
+}
+nav a{
+    text-decoration: none;
+    color:#1668C1;
+}
+.baiviet{
+    img{
+        float: right;
+        border-radius: 7px;
+        height: 100px;
+        object-fit: cover;
+    }
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap:20px ;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+
+}
+aside{
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+    background-color:#F5FAFF ;
+}
+main{
+    padding: 15px;
+}
+hr{
+    border: none;
+    height: 3.5px;
+    background-color: #1668C1;
+}
