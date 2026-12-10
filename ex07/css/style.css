@@ -7,12 +7,14 @@
 .bocuc{
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    line-height: 1.8;
 }
 h1{
     background-color: #C8102E;
     color:#FFFFFF;
     padding: 14px;
     text-align: center;
+    margin-bottom: 0;
 }
 .daiphu{
     background-color: #FBE3E8;
@@ -24,4 +26,31 @@ h1{
 .phai img{
     float:right ;
     width: 150px;
+    height: 180px;
+}
+ul{
+    list-style: none;
+}
+.trai > ul > li.tieude::before,
+.phai > ul > li.tieude::before {
+    content: "□";
+    margin-right: 8px;
+    color: red;
+}
+.trai > ul > li.tieude > ul,
+.phai > ul > li.tieude > ul {
+    font-weight: normal;
+    color: black;
+    list-style-type: disc;
+}
+.trai > ul > li.tieude,
+.phai > ul > li.tieude {
+    font-weight: bold;
+    color: red;
+}
+span{
+    font-weight: bold;
+}
+.trai {
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
 }
