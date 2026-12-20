@@ -21,6 +21,14 @@ h3{
 nav a{
     text-decoration: none;
     color:#1668C1;
+  
+}
+li{
+    list-style-type: none;
+  
+}
+ul{
+    padding-left: 0;
 }
 .baiviet{
     img{
