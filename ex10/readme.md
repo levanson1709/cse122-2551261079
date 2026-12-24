@@ -21,14 +21,14 @@ ex10/
 ├── index.html
 ├── css/
 │   └── style.css
-├── screenshots/
+├── images/
 │   └── preview.png
 └── readme.md
 ```
 
 ## Screenshots
 
-![Giao diện biểu mẫu liên hệ khách hàng](screenshots/preview.png)
+![Giao diện biểu mẫu liên hệ khách hàng](images/preview.png)
 
 ## Author
 
