@@ -33,3 +33,39 @@ const kyQuan = [
 
 const luoiKyQuan = document.querySelector('.luoi-ky-quan');
 
+function taoTheKyQuan(kyQuanItem, viTri) {
+    const the = document.createElement('article');
+    the.className = 'the';
+
+    const anh = document.createElement('img');
+    anh.src = kyQuanItem.anh;
+    anh.alt = `Kỳ quan ${kyQuanItem.ten}`;
+    anh.width = 640;
+    anh.height = 420;
+
+    const noiDung = document.createElement('div');
+    noiDung.className = 'noi-dung-the';
+
+    const tieuDe = document.createElement('h3');
+    tieuDe.textContent = `${viTri + 1}. ${kyQuanItem.ten}`;
+
+    const moTa = document.createElement('p');
+    moTa.textContent = kyQuanItem.moTa;
+
+    noiDung.append(tieuDe, moTa);
+    the.append(anh, noiDung);
+
+    return the;
+}
+
+function hienThiKyQuan() {
+    const manh = document.createDocumentFragment();
+
+    kyQuan.forEach((kyQuanItem, viTri) => {
+        manh.append(taoTheKyQuan(kyQuanItem, viTri));
+    });
+
+    luoiKyQuan.append(manh);
+}
+
+hienThiKyQuan();
