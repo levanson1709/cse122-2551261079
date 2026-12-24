@@ -4,13 +4,14 @@
 
 Trang mô phỏng tờ lịch bloc truyền thống kết hợp biểu mẫu tra cứu, xử lý hoàn toàn bằng JavaScript thuần:
 
-- Tờ lịch `section.tolich#ketqua` (có `aria-label`, `aria-live="polite"`) gồm 4 dòng: năm (đỏ, 14px), tháng (xanh, 18px), số ngày (đỏ, 52px, in đậm) và thứ trong tuần (xanh, 18px).
+- Tờ lịch `section.calendar-sheet#ketqua` (có `aria-label`, `aria-live="polite"`) gồm 4 dòng: năm (đỏ, 14px), tháng (xanh, 18px), số ngày (đỏ, 52px, in đậm) và thứ trong tuần (xanh, 18px).
 - Thứ trong tuần được tính tự động bằng `new Date(year, monthIndex, day)` và `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })`.
-- Lời chào `#loi-chao` in nghiêng màu đỏ, lấy giờ thực tế bằng `new Date().getHours()`: “Chào buổi sáng!” trước 12h, “Chào buổi chiều!” từ 12h đến 17h, “Chào buổi tối!” từ 18h.
-- Biểu mẫu `#formlich` (đặt trong `section.khu-vuc-nhap` có `aria-label`) viền xanh `2px solid #1565C0`, gồm 3 ô nhập Ngày, Tháng, Năm đều có nhãn hiển thị trực quan và nút “In lịch”; sự kiện `submit` được chặn bằng `event.preventDefault()` nên lịch cập nhật ngay, không tải lại trang.
+- Lời chào `p.greeting#loi-chao` in nghiêng màu đỏ, lấy giờ thực tế bằng `new Date().getHours()`: “Chào buổi sáng!” trước 12h, “Chào buổi chiều!” từ 12h đến 17h, “Chào buổi tối!” từ 18h.
+- Biểu mẫu `#formlich` (đặt trong `section.form-section` có `aria-label`) viền xanh `2px solid #1565C0`, gồm 3 ô nhập Ngày, Tháng, Năm đều có nhãn hiển thị trực quan và nút “In lịch”; sự kiện `submit` được chặn bằng `event.preventDefault()` nên lịch cập nhật ngay, không tải lại trang.
 - Kiểm tra dữ liệu ngày, tháng, năm chặt chẽ: bắt buộc nhập đủ, đúng số nguyên trong miền Ngày 1–31, Tháng 1–12, Năm 1900–2100 và kiểm tra ngày có thật (chặn 31/02, 29/02 năm không nhuận…).
-- Thông báo lỗi hiển thị nội tuyến tại `#thong-bao` (`role="alert"`, `aria-live="polite"`) ngay dưới biểu mẫu; ô nhập lỗi được đánh dấu `aria-invalid="true"`, viền đỏ và tự focus, thông báo tự xóa khi người dùng nhập lại.
-- Khởi tạo sẵn theo ngày hiện tại, responsive dưới 440px, hỗ trợ dark mode bằng `@media (prefers-color-scheme: dark)` và nạp script bằng `defer`.
+- Thông báo lỗi hiển thị nội tuyến tại `#error-message` (`role="alert"`, `aria-live="polite"`) ngay dưới biểu mẫu; ô nhập lỗi được đánh dấu `aria-invalid="true"`, viền đỏ và tự focus, thông báo tự xóa khi người dùng nhập lại.
+- Tên class dùng tiếng Anh (`app-card`, `calendar-sheet`, `form-field`, `error-message`…), có `h1`/`h2` ẩn cho cây tiêu đề liên tục, `<meta name="description">` và nạp script bằng `defer`.
+- Khởi tạo sẵn theo ngày hiện tại, responsive dưới 440px và hỗ trợ dark mode bằng `@media (prefers-color-scheme: dark)`.
 
 ## Installation
 
