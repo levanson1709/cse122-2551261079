@@ -101,3 +101,17 @@ body {
         font-size: 19px;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page-bg: #0B1220;
+        --shadow: rgba(0, 0, 0, 0.55);
+        --greeting-shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+        background: radial-gradient(circle at top, #1E293B 0%, var(--page-bg) 70%);
+        color: #E2E8F0;
+    }
+}
