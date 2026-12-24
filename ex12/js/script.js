@@ -1,17 +1,17 @@
 const form = document.getElementById('formlich');
 const ketQua = document.getElementById('ketqua');
 const loiChao = document.getElementById('loi-chao');
-const thongBao = document.getElementById('thong-bao');
+const thongBao = document.getElementById('error-message');
 
 const oNgay = document.getElementById('ngay');
 const oThang = document.getElementById('thang');
 const oNam = document.getElementById('nam');
 const cacOTruong = [oNgay, oThang, oNam];
 
-const khungNam = ketQua.querySelector('.nam');
-const khungThang = ketQua.querySelector('.thang');
-const khungNgay = ketQua.querySelector('.ngay');
-const khungThu = ketQua.querySelector('.thu');
+const khungNam = ketQua.querySelector('.year');
+const khungThang = ketQua.querySelector('.month');
+const khungNgay = ketQua.querySelector('.day');
+const khungThu = ketQua.querySelector('.weekday');
 
 const dinhDangThu = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' });
 

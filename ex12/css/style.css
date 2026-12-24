@@ -35,7 +35,7 @@ body {
     line-height: 1.5;
 }
 
-.khung-bai {
+.app-card {
     width: 100%;
     max-width: 420px;
     padding: 24px;
@@ -44,7 +44,7 @@ body {
     box-shadow: 0 12px 32px var(--shadow);
 }
 
-.tolich {
+.calendar-sheet {
     padding: 18px 12px;
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -52,29 +52,29 @@ body {
     text-align: center;
 }
 
-.tolich .nam {
+.calendar-sheet .year {
     color: var(--red);
     font-size: 14px;
 }
 
-.tolich .thang {
+.calendar-sheet .month {
     color: var(--blue);
     font-size: 18px;
 }
 
-.tolich .ngay {
+.calendar-sheet .day {
     color: var(--red);
     font-size: 52px;
     font-weight: 700;
     line-height: 1.1;
 }
 
-.tolich .thu {
+.calendar-sheet .weekday {
     color: var(--blue);
     font-size: 18px;
 }
 
-.chao {
+.greeting {
     margin: 16px 0;
     color: var(--red);
     font-size: 17px;
@@ -93,13 +93,13 @@ body {
     border-radius: 8px;
 }
 
-.truong {
+.form-field {
     display: flex;
     flex-direction: column;
     gap: 3px;
 }
 
-.truong label {
+.form-field label {
     color: var(--text);
     font-size: 12px;
     font-weight: 600;
@@ -154,7 +154,7 @@ body {
     box-shadow: 0 0 0 3px var(--error-ring);
 }
 
-.thong-bao {
+.error-message {
     margin: 10px 2px 0;
     color: var(--error);
     font-size: 13px;
@@ -163,8 +163,20 @@ body {
     text-align: center;
 }
 
-.thong-bao:empty {
+.error-message:empty {
     margin: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
 @media (max-width: 440px) {
@@ -173,7 +185,7 @@ body {
         padding: 16px;
     }
 
-    .khung-bai {
+    .app-card {
         padding: 16px;
     }
 
