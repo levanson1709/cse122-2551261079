@@ -3,10 +3,13 @@
     --blue: #1565C0;
     --blue-dark: #0D47A1;
     --surface: #FFFFFF;
+    --button-text: #FFFFFF;
     --card-bg: rgba(255, 255, 255, 0.94);
     --border: #CCCCCC;
     --input-border: #94A3B8;
     --text: #1F2937;
+    --error: #B91C1C;
+    --error-ring: rgba(185, 28, 28, 0.18);
     --focus-ring: rgba(21, 101, 192, 0.2);
     --shadow: rgba(15, 23, 42, 0.25);
 }
@@ -82,12 +85,26 @@ body {
 #formlich {
     display: flex;
     gap: 10px;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     margin: 0;
     padding: 12px 10px;
     border: 2px solid var(--blue);
     border-radius: 8px;
+}
+
+.truong {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.truong label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
 }
 
 #formlich input {
@@ -110,23 +127,11 @@ body {
     border: none;
     border-radius: 6px;
     background-color: var(--blue);
-    color: var(--surface);
+    color: var(--button-text);
     font: inherit;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
 }
 
 #formlich input:focus {
@@ -144,6 +149,24 @@ body {
     outline-offset: 2px;
 }
 
+#formlich input[aria-invalid="true"] {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px var(--error-ring);
+}
+
+.thong-bao {
+    margin: 10px 2px 0;
+    color: var(--error);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.thong-bao:empty {
+    margin: 0;
+}
+
 @media (max-width: 440px) {
     body {
         align-items: flex-start;
@@ -156,5 +179,36 @@ body {
 
     #formlich {
         flex-wrap: wrap;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --red: #F87171;
+        --blue: #60A5FA;
+        --blue-dark: #3B82F6;
+        --surface: #111827;
+        --card-bg: rgba(15, 23, 42, 0.94);
+        --border: #334155;
+        --input-border: #475569;
+        --text: #E5E7EB;
+        --error: #FCA5A5;
+        --error-ring: rgba(252, 165, 165, 0.25);
+        --focus-ring: rgba(96, 165, 250, 0.35);
+        --shadow: rgba(0, 0, 0, 0.55);
+    }
+
+    body {
+        background-color: #0B1220;
+        background-image: radial-gradient(circle at top, #1E293B 0%, #0B1220 70%);
+    }
+
+    #formlich button {
+        background-color: #2563EB;
+    }
+
+    #formlich button:hover {
+        background-color: #3B82F6;
     }
 }
