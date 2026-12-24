@@ -1,0 +1,162 @@
+:root {
+    --calculator-bg: #111827;
+    --screen-bg: #022c22;
+    --screen-text: #4ade80;
+    --num-bg: #25313f;
+    --num-bg-hover: #334155;
+    --op-bg: #0d6efd;
+    --op-bg-hover: #0b5ed7;
+    --equal-bg: #16a34a;
+    --equal-bg-hover: #15803d;
+    --clear-bg: #dc2626;
+    --clear-bg-hover: #b91c1c;
+    --key-text: #F8FAFC;
+    --page-bg: #E8EEF5;
+    --focus-ring: #93C5FD;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #F8FAFC 0%, var(--page-bg) 70%);
+    color: #0F172A;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.khung-trang {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.may-tinh {
+    width: 320px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    background-color: var(--calculator-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px var(--shadow);
+}
+
+.man-hinh {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 104px;
+    padding: 14px 16px;
+    overflow: hidden;
+    background-color: var(--screen-bg);
+    color: var(--screen-text);
+    border-radius: 10px;
+    font-family: "Courier New", monospace;
+    text-align: right;
+}
+
+.phep-tinh {
+    min-height: 22px;
+    font-size: 16px;
+    line-height: 1.4;
+    word-break: break-all;
+    opacity: 0.82;
+}
+
+.ket-qua {
+    min-height: 40px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    word-break: break-all;
+}
+
+.luoi-phim {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.luoi-phim button {
+    min-height: 52px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--num-bg);
+    color: var(--key-text);
+    font: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.luoi-phim .so {
+    background-color: var(--num-bg);
+}
+
+.luoi-phim .op {
+    background-color: var(--op-bg);
+}
+
+.luoi-phim .bang {
+    background-color: var(--equal-bg);
+}
+
+.luoi-phim .xoa {
+    background-color: var(--clear-bg);
+}
+
+.luoi-phim .so:hover {
+    background-color: var(--num-bg-hover);
+}
+
+.luoi-phim .op:hover {
+    background-color: var(--op-bg-hover);
+}
+
+.luoi-phim .bang:hover {
+    background-color: var(--equal-bg-hover);
+}
+
+.luoi-phim .xoa:hover {
+    background-color: var(--clear-bg-hover);
+}
+
+.luoi-phim button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.luoi-phim button:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.luoi-phim .rong {
+    grid-column: span 2;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
