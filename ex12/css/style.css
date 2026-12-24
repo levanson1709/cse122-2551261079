@@ -1,0 +1,80 @@
+:root {
+    --red: #C62828;
+    --blue: #1565C0;
+    --blue-dark: #0D47A1;
+    --surface: #FFFFFF;
+    --card-bg: rgba(255, 255, 255, 0.94);
+    --border: #CCCCCC;
+    --input-border: #94A3B8;
+    --text: #1F2937;
+    --focus-ring: rgba(21, 101, 192, 0.2);
+    --shadow: rgba(15, 23, 42, 0.25);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E0F2FE;
+    background-image: url("../images/Nen.gif");
+    background-repeat: repeat;
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.khung-bai {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.tolich {
+    padding: 18px 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.tolich .nam {
+    color: var(--red);
+    font-size: 14px;
+}
+
+.tolich .thang {
+    color: var(--blue);
+    font-size: 18px;
+}
+
+.tolich .ngay {
+    color: var(--red);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tolich .thu {
+    color: var(--blue);
+    font-size: 18px;
+}
+
+.chao {
+    margin: 16px 0;
+    color: var(--red);
+    font-size: 17px;
+    font-style: italic;
+    text-align: center;
+}
