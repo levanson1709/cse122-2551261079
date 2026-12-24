@@ -1,0 +1,46 @@
+:root {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --caption: #CBD5E1;
+    --radius: 10px;
+    --gap: 18px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.thu-vien {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dau-trang {
+    margin-bottom: 24px;
+}
+
+.dau-trang h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    color: var(--text);
+}
+
+.dau-trang p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
