@@ -7,7 +7,20 @@ Trang CV cá nhân 2 cột của sinh viên **Nguyễn Văn An** (TLU – K67), 
 - Cột trái (`aside.cot-trai`): nền chuyển sắc `#1565C0 → #0d3f7a`, avatar chữ viết tắt **NA** vẽ hoàn toàn bằng CSS (hình tròn 110px), họ tên, chức danh và thông tin liên hệ.
 - Cột phải (`div.cot-phai`): các mục Giới thiệu, Kỹ năng (chip bo tròn `border-radius: 999px`), Học vấn và Liên kết.
 - Không dùng ảnh ngoài; bố cục `display: grid` với `grid-template-columns: 280px 1fr`.
-- Có CSS variables cho bảng màu và responsive: dưới 720px chuyển thành 1 cột.
+- Có CSS variables cho bảng màu, responsive dưới 720px chuyển thành 1 cột và hỗ trợ dark mode bằng `@media (prefers-color-scheme: dark)`.
+
+## Installation
+
+Không cần cài thêm thư viện vì bài dùng HTML và CSS thuần. Cần trình duyệt hiện đại (Chrome, Edge, Firefox, Safari); Node.js chỉ cần nếu muốn chạy static server.
+
+```bash
+git clone https://github.com/levanson1709/cse122-2551261079.git
+cd cse122-2551261079
+npm install
+npm start
+```
+
+Sau đó mở `http://localhost:3000/ex09/` trên trình duyệt. Cách nhanh khác là mở trực tiếp `ex09/index.html` trong trình duyệt.
 
 ## Usage
 
@@ -20,8 +33,25 @@ ex09/
 ├── index.html
 ├── css/
 │   └── style.css
-└── README.md
+├── images/
+│   └── preview.png
+└── readme.md
 ```
+
+## Testing
+
+Kiểm tra thủ công trên trình duyệt:
+
+- Mở trang thấy đủ 2 cột: cột trái nền xanh gradient, avatar tròn chữ **NA**, họ tên **Nguyễn Văn An**, 4 dòng liên hệ.
+- Cột phải có đủ 4 mục Giới thiệu, Kỹ năng, Học vấn, Liên kết; 5 chip kỹ năng bo tròn đúng kiểu `border-radius: 999px`.
+- Các liên kết `mailto:`, `tel:`, GitHub và 3 link Portfolio/Facebook/LinkedIn nhận focus bằng phím Tab, có outline rõ ràng.
+- Thu nhỏ cửa sổ dưới 720px: bố cục chuyển thành 1 cột, cột trái nằm trên cột phải, không tràn ngang.
+- Bật chế độ tối của hệ điều hành/trình duyệt: nền trang và cột phải chuyển tông tối, chữ và liên kết vẫn đọc rõ.
+- Kiểm tra HTML không lỗi cấu trúc: chỉ một thẻ `main`, `article.the-cv` chứa `aside.cot-trai` và `div.cot-phai`.
+
+## Screenshots
+
+![Giao diện trang hồ sơ cá nhân trực tuyến](images/preview.png)
 
 ## Author
 
