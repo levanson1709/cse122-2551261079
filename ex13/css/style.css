@@ -1,0 +1,83 @@
+:root {
+    --clock-bg: #000000;
+    --greeting-bg: #FFFFFF;
+    --greeting-text: #C62828;
+    --page-bg: #EEF2F6;
+    --shadow: rgba(15, 23, 42, 0.25);
+    --greeting-shadow: rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #F8FAFC 0%, var(--page-bg) 70%);
+    color: #1F2937;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.khung-dong-ho {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.dong-ho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 10px 14px;
+    background-color: var(--clock-bg);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px var(--shadow);
+}
+
+.dong-ho img {
+    display: block;
+    height: 52px;
+    width: auto;
+    user-select: none;
+}
+
+.dong-ho img.hai-cham.an {
+    visibility: hidden;
+}
+
+.chao {
+    min-width: 280px;
+    max-width: 100%;
+    padding: 10px 24px;
+    background-color: var(--greeting-bg);
+    color: var(--greeting-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-style: italic;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px var(--greeting-shadow);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
