@@ -1,10 +1,12 @@
 const form = document.getElementById('formlich');
 const ketQua = document.getElementById('ketqua');
 const loiChao = document.getElementById('loi-chao');
+const thongBao = document.getElementById('thong-bao');
 
 const oNgay = document.getElementById('ngay');
 const oThang = document.getElementById('thang');
 const oNam = document.getElementById('nam');
+const cacOTruong = [oNgay, oThang, oNam];
 
 const khungNam = ketQua.querySelector('.nam');
 const khungThang = ketQua.querySelector('.thang');
@@ -42,22 +44,79 @@ function kiemTraNgay(ngay, thang, nam) {
     return hopLe ? ngayDoiTuong : null;
 }
 
-oNgay.addEventListener('input', () => oNgay.setCustomValidity(''));
+function xoaThongBao() {
+    thongBao.textContent = '';
+    cacOTruong.forEach((oTruong) => oTruong.removeAttribute('aria-invalid'));
+}
+
+function baoLoi(thongDiep, oLoi) {
+    thongBao.textContent = thongDiep;
+    cacOTruong.forEach((oTruong) => oTruong.removeAttribute('aria-invalid'));
+    if (oLoi) {
+        oLoi.setAttribute('aria-invalid', 'true');
+        oLoi.focus();
+    }
+}
+
+function kiemTraNhap() {
+    const chuoiNgay = oNgay.value.trim();
+    const chuoiThang = oThang.value.trim();
+    const chuoiNam = oNam.value.trim();
+
+    if (chuoiNgay === '') {
+        baoLoi('Vui lòng nhập Ngày.', oNgay);
+        return null;
+    }
+    if (chuoiThang === '') {
+        baoLoi('Vui lòng nhập Tháng.', oThang);
+        return null;
+    }
+    if (chuoiNam === '') {
+        baoLoi('Vui lòng nhập Năm.', oNam);
+        return null;
+    }
+
+    const ngay = Number(chuoiNgay);
+    const thang = Number(chuoiThang);
+    const nam = Number(chuoiNam);
+
+    if (!Number.isInteger(ngay) || ngay < 1 || ngay > 31) {
+        baoLoi('Ngày phải là số nguyên từ 1 đến 31.', oNgay);
+        return null;
+    }
+    if (!Number.isInteger(thang) || thang < 1 || thang > 12) {
+        baoLoi('Tháng phải là số nguyên từ 1 đến 12.', oThang);
+        return null;
+    }
+    if (!Number.isInteger(nam) || nam < 1900 || nam > 2100) {
+        baoLoi('Năm phải là số nguyên từ 1900 đến 2100.', oNam);
+        return null;
+    }
+
+    return { ngay, thang, nam };
+}
+
+cacOTruong.forEach((oTruong) => {
+    oTruong.addEventListener('input', xoaThongBao);
+});
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const ngay = Number(oNgay.value);
-    const thang = Number(oThang.value);
-    const nam = Number(oNam.value);
-    const ngayDoiTuong = kiemTraNgay(ngay, thang, nam);
-
-    if (!ngayDoiTuong) {
-        oNgay.setCustomValidity('Ngày không hợp lệ với tháng và năm đã chọn.');
-        oNgay.reportValidity();
+    const duLieu = kiemTraNhap();
+    if (!duLieu) {
         return;
     }
 
+    const { ngay, thang, nam } = duLieu;
+    const ngayDoiTuong = kiemTraNgay(ngay, thang, nam);
+
+    if (!ngayDoiTuong) {
+        baoLoi(`Ngày ${ngay}/${thang}/${nam} không tồn tại. Vui lòng kiểm tra lại.`, oNgay);
+        return;
+    }
+
+    xoaThongBao();
     inLich(ngay, thang, nam, ngayDoiTuong);
 });
 
