@@ -24,15 +24,14 @@ ex12/
 ├── js/
 │   └── script.js
 ├── images/
-│   └── Nen.gif
-├── screenshots/
+│   ├── Nen.gif
 │   └── preview.png
 └── readme.md
 ```
 
 ## Screenshots
 
-![Giao diện ứng dụng in lịch tờ](screenshots/preview.png)
+![Giao diện ứng dụng in lịch tờ](images/preview.png)
 
 ## Author
 
