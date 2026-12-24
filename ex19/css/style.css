@@ -1,0 +1,151 @@
+:root {
+    --gold: #C9A227;
+    --title-shadow: 1px 1px 0 #ffffff, 2px 2px 4px rgba(0, 0, 0, 0.25);
+    --dashed: #E07B00;
+    --highlight: #C62828;
+    --page-bg: #fffdf8;
+    --page-glow: #fff3dd;
+    --surface: #fffdf9;
+    --text: #1f2937;
+    --shadow-image: 0 8px 20px rgba(0, 0, 0, 0.2);
+    --font-serif: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+    background: radial-gradient(circle at top, var(--page-glow) 0, var(--page-bg) 55%);
+    font-family: var(--font-serif);
+    line-height: 1.8;
+    color: var(--text);
+}
+
+main {
+    width: 100%;
+    max-width: 880px;
+}
+
+.bai-viet {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: var(--shadow-image);
+    object-fit: cover;
+}
+
+.right-column {
+    min-width: 0;
+}
+
+.bai-viet h1 {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--gold);
+    text-shadow: var(--title-shadow);
+}
+
+.noi-dung {
+    padding: 20px;
+    background: var(--surface);
+    border: 2px dashed var(--dashed);
+    border-radius: 8px;
+}
+
+.noi-dung p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.85;
+    text-align: justify;
+}
+
+.noi-dung p:last-child {
+    margin-bottom: 0;
+}
+
+.nhan-do {
+    font-weight: 700;
+    color: var(--highlight);
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 22px 14px;
+    }
+
+    .bai-viet {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .bai-viet h1 {
+        font-size: 24px;
+    }
+
+    .noi-dung {
+        padding: 16px;
+    }
+
+    .noi-dung p {
+        font-size: 14.5px;
+    }
+}
+
+@media (max-width: 420px) {
+    .bai-viet h1 {
+        font-size: 21px;
+    }
+
+    .hero-image {
+        max-width: 100%;
+    }
+
+    .noi-dung {
+        padding: 14px;
+    }
+
+    .noi-dung p {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --gold: #e2c15a;
+        --title-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55), 2px 2px 5px rgba(0, 0, 0, 0.45);
+        --dashed: #f59e0b;
+        --highlight: #f87171;
+        --page-bg: #14120d;
+        --page-glow: #272117;
+        --surface: #221f18;
+        --text: #f3ede4;
+        --shadow-image: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    :root {
+        color-scheme: dark;
+    }
+}
