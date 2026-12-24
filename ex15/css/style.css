@@ -160,3 +160,28 @@ body {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
 }
+
+@media (max-width: 360px) {
+    body {
+        padding: 12px;
+    }
+
+    .may-tinh {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .man-hinh {
+        min-height: 96px;
+        padding: 12px;
+    }
+
+    .ket-qua {
+        font-size: 30px;
+    }
+
+    .luoi-phim button {
+        min-height: 46px;
+        font-size: 17px;
+    }
+}
