@@ -3,6 +3,7 @@
     --primary-dark: #0d3f7a;
     --surface: #FFFFFF;
     --page-bg: #EEF3F9;
+    --chip-bg: #E3F0FF;
     --divider: #E3EBF5;
     --text: #1F2937;
     --text-light: rgba(255, 255, 255, 0.85);
@@ -125,6 +126,21 @@ body {
     font-size: 14.5px;
 }
 
+.ky-nang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ky-nang span {
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--chip-bg);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .lien-ket {
     display: flex;
     flex-wrap: wrap;
@@ -146,4 +162,23 @@ a:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
     border-radius: 2px;
+}
+
+@media (max-width: 720px) {
+    body {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .the-cv {
+        grid-template-columns: 1fr;
+    }
+
+    .cot-trai {
+        padding: 28px 24px;
+    }
+
+    .cot-phai {
+        padding: 24px;
+    }
 }
