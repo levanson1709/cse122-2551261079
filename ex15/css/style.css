@@ -185,3 +185,16 @@ body {
         font-size: 17px;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page-bg: #0B1220;
+        --shadow: rgba(0, 0, 0, 0.75);
+    }
+
+    body {
+        background: radial-gradient(circle at top, #1E293B 0%, var(--page-bg) 70%);
+        color: #E2E8F0;
+    }
+}
