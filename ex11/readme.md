@@ -28,15 +28,14 @@ ex11/
 │   ├── 4-fansipan.jpg
 │   ├── 5-mekong.jpg
 │   ├── 6-phongnha.jpg
-│   └── 6-phong-nha.jpg
-├── screenshots/
+│   ├── 6-phong-nha.jpg
 │   └── preview.png
 └── readme.md
 ```
 
 ## Screenshots
 
-![Giao diện thư viện ảnh danh thắng Việt Nam](screenshots/preview.png)
+![Giao diện thư viện ảnh danh thắng Việt Nam](images/preview.png)
 
 ## Author
 
