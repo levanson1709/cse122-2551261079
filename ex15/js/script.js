@@ -134,3 +134,155 @@ function dinhDangSo(so) {
     }
     return String(lamTron);
 }
+
+function dinhDangBieuThuc(bieuThucNhap) {
+    let ketQua = '';
+    for (let i = 0; i < bieuThucNhap.length; i++) {
+        const kyTu = bieuThucNhap[i];
+        if ('+×÷%'.includes(kyTu)) {
+            ketQua += ` ${kyTu} `;
+        } else if (kyTu === '−') {
+            const truoc = bieuThucNhap[i - 1];
+            if (i === 0 || truoc === '(' || laToanTu(truoc)) {
+                ketQua += '−';
+            } else {
+                ketQua += ' − ';
+            }
+        } else {
+            ketQua += kyTu;
+        }
+    }
+    return ketQua.replace(/\s+/g, ' ').trim();
+}
+
+function hienThiPhepTinh() {
+    manHinhPhepTinh.textContent = dinhDangBieuThuc(bieuThuc);
+}
+
+function xemTruocKetQua() {
+    if (bieuThuc === '') {
+        manHinhKetQua.textContent = '0';
+        return;
+    }
+    try {
+        manHinhKetQua.textContent = dinhDangSo(tinhBieuThuc(bieuThuc));
+    } catch (loi) {
+        return;
+    }
+}
+
+function capNhatSauKhiNhap() {
+    hienThiPhepTinh();
+    xemTruocKetQua();
+}
+
+function batDauBieuThucMoi() {
+    bieuThuc = '';
+    vuaTinhXong = false;
+    ketQuaCuoi = '';
+    manHinhKetQua.textContent = '0';
+}
+
+function themChuSo(chuSo) {
+    if (vuaTinhXong) {
+        batDauBieuThucMoi();
+    }
+    if (bieuThuc.endsWith(')')) {
+        return;
+    }
+    bieuThuc += chuSo;
+    capNhatSauKhiNhap();
+}
+
+function themDauCham() {
+    if (vuaTinhXong) {
+        batDauBieuThucMoi();
+    }
+    if (bieuThuc.endsWith(')')) {
+        return;
+    }
+    const soCuoi = bieuThuc.split(/[+−×÷%(]/).pop();
+    if (soCuoi.includes('.')) {
+        return;
+    }
+    bieuThuc += soCuoi === '' ? '0.' : '.';
+    capNhatSauKhiNhap();
+}
+
+function themToanTu(kyTu) {
+    if (vuaTinhXong) {
+        if (ketQuaCuoi === '') {
+            return;
+        }
+        bieuThuc = ketQuaCuoi;
+        vuaTinhXong = false;
+    }
+
+    if (bieuThuc === '') {
+        if (kyTu === '−') {
+            bieuThuc = '−';
+            capNhatSauKhiNhap();
+        }
+        return;
+    }
+
+    const cuoi = bieuThuc.slice(-1);
+    if (cuoi === '(') {
+        if (kyTu === '−') {
+            bieuThuc += '−';
+            capNhatSauKhiNhap();
+        }
+        return;
+    }
+
+    if (laToanTu(cuoi)) {
+        if (kyTu === '−' && cuoi !== '−') {
+            bieuThuc += '−';
+        } else {
+            bieuThuc = bieuThuc.slice(0, -1) + kyTu;
+        }
+    } else {
+        bieuThuc += kyTu;
+    }
+    capNhatSauKhiNhap();
+}
+
+function themMoNgoac() {
+    if (vuaTinhXong) {
+        batDauBieuThucMoi();
+    }
+    const cuoi = bieuThuc.slice(-1);
+    if (bieuThuc === '' || cuoi === '(' || laToanTu(cuoi)) {
+        bieuThuc += '(';
+    } else {
+        bieuThuc += '×(';
+    }
+    capNhatSauKhiNhap();
+}
+
+function themDongNgoac() {
+    if (vuaTinhXong) {
+        return;
+    }
+    const soMo = (bieuThuc.match(/\(/g) || []).length;
+    const soDong = (bieuThuc.match(/\)/g) || []).length;
+    const cuoi = bieuThuc.slice(-1);
+
+    if (soMo > soDong && (laChuSo(cuoi) || cuoi === ')' || cuoi === '.')) {
+        bieuThuc += ')';
+        capNhatSauKhiNhap();
+    }
+}
+
+function bamNgoac() {
+    const soMo = (bieuThuc.match(/\(/g) || []).length;
+    const soDong = (bieuThuc.match(/\)/g) || []).length;
+    const cuoi = bieuThuc.slice(-1);
+    const sauGiaTri = laChuSo(cuoi) || cuoi === ')' || cuoi === '.';
+
+    if (!vuaTinhXong && sauGiaTri && soMo > soDong) {
+        themDongNgoac();
+    } else {
+        themMoNgoac();
+    }
+}
