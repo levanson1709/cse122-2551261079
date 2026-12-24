@@ -182,3 +182,46 @@ a:focus-visible {
         padding: 24px;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page-bg: #0B1220;
+        --divider: #334155;
+        --text: #E2E8F0;
+    }
+
+    .the-cv {
+        background-color: #1E293B;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .cot-trai {
+        background: linear-gradient(180deg, #1D4ED8, #172554);
+    }
+
+    .cot-phai {
+        background-color: #1E293B;
+    }
+
+    .cot-phai h3 {
+        color: #93C5FD;
+    }
+
+    .cot-phai p {
+        color: #E2E8F0;
+    }
+
+    .ky-nang span {
+        background-color: #1E3A5F;
+        color: #BFDBFE;
+    }
+
+    .cot-phai a {
+        color: #93C5FD;
+    }
+
+    a:focus-visible {
+        outline-color: #93C5FD;
+    }
+}
