@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính bỏ túi đơn giản</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="khung-trang">
+        <h1 class="sr-only">Máy tính bỏ túi đơn giản</h1>
+
+        <div class="may-tinh">
+            <div class="man-hinh" role="group" aria-label="Màn hình máy tính">
+                <div class="phep-tinh" id="phep-tinh"></div>
+                <div class="ket-qua" id="ket-qua">0</div>
+            </div>
+
+            <div class="luoi-phim" role="group" aria-label="Bàn phím máy tính">
+                <button type="button" class="xoa" data-hanh-dong="xoa" aria-label="Xóa hết">C</button>
+                <button type="button" class="op" data-hanh-dong="ngoac" aria-label="Dấu ngoặc">( )</button>
+                <button type="button" class="op" data-gia-tri="%" aria-label="Chia lấy dư">%</button>
+                <button type="button" class="op" data-gia-tri="÷" aria-label="Chia">÷</button>
+
+                <button type="button" class="so" data-gia-tri="7">7</button>
+                <button type="button" class="so" data-gia-tri="8">8</button>
+                <button type="button" class="so" data-gia-tri="9">9</button>
+                <button type="button" class="op" data-gia-tri="×" aria-label="Nhân">×</button>
+
+                <button type="button" class="so" data-gia-tri="4">4</button>
+                <button type="button" class="so" data-gia-tri="5">5</button>
+                <button type="button" class="so" data-gia-tri="6">6</button>
+                <button type="button" class="op" data-gia-tri="−" aria-label="Trừ">−</button>
+
+                <button type="button" class="so" data-gia-tri="1">1</button>
+                <button type="button" class="so" data-gia-tri="2">2</button>
+                <button type="button" class="so" data-gia-tri="3">3</button>
+                <button type="button" class="op" data-gia-tri="+" aria-label="Cộng">+</button>
+
+                <button type="button" class="so rong" data-gia-tri="0">0</button>
+                <button type="button" class="so" data-gia-tri="." aria-label="Dấu chấm thập phân">.</button>
+                <button type="button" class="bang" data-hanh-dong="bang" aria-label="Tính kết quả">=</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
