@@ -71,3 +71,9 @@ figcaption {
     color: var(--caption);
     font-size: 13px;
 }
+
+@media (max-width: 800px) {
+    .luoianh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
