@@ -139,3 +139,21 @@ header h1 {
         padding: 16px;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page-bg: #0B1220;
+        --surface: #111827;
+        --border: #334155;
+        --text: #E2E8F0;
+        --muted: #CBD5E1;
+        --green-dark: #86EFAC;
+        --shadow: rgba(0, 0, 0, 0.5);
+        --card-shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+        background: linear-gradient(180deg, #0F172A 0%, var(--page-bg) 100%);
+    }
+}
