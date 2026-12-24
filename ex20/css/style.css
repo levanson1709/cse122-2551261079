@@ -1,0 +1,223 @@
+:root {
+    --page-bg: #101418;
+    --page-glow: #1a2329;
+    --stage-bg: #1c2226;
+    --control-bg: #2b3238;
+    --control-bg-hover: #3a444c;
+    --control-text: #e5e7eb;
+    --active-bg: #0d6efd;
+    --active-text: #ffffff;
+    --focus-ring: #93c5fd;
+    --gold-shadow: #ffd700;
+    --gold-gradient: linear-gradient(100deg, #f7e08a 0%, #ffd700 35%, #b8860b 65%, #ffe680 100%);
+    --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px;
+    background: radial-gradient(circle at top, var(--page-glow) 0, var(--page-bg) 58%);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    color: var(--control-text);
+}
+
+main {
+    width: 100%;
+    max-width: 700px;
+}
+
+.filter-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.khung-anh {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 22px 24px 18px;
+    background: var(--stage-bg);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    overflow: hidden;
+}
+
+.stage-image {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+    will-change: filter, transform, opacity;
+}
+
+.tagline {
+    display: inline-block;
+    margin: 12px 0 0;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.thanh-nut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 560px;
+    margin: 16px auto 0;
+}
+
+.effect-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.effect-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--control-text);
+    background: var(--control-bg);
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.effect-btn:hover {
+    background: var(--control-bg-hover);
+}
+
+.effect-radio:checked + .effect-btn {
+    color: var(--active-text);
+    background: var(--active-bg);
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.35);
+}
+
+.effect-radio:focus-visible + .effect-btn {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.phong-thi-nghiem:has(#hieu-ung-gray:checked) .stage-image {
+    filter: grayscale(1);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-xray:checked) .stage-image {
+    filter: invert(1) grayscale(1);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-invert:checked) .stage-image {
+    filter: invert(1);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-fliph:checked) .stage-image {
+    transform: scaleX(-1);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-flipv:checked) .stage-image {
+    transform: scaleY(-1);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-glow:checked) .stage-image {
+    filter: drop-shadow(0 0 14px var(--gold-shadow));
+}
+
+.phong-thi-nghiem:has(#hieu-ung-shadow:checked) .stage-image {
+    filter: drop-shadow(4px 8px 6px rgba(0, 0, 0, 0.6));
+}
+
+.phong-thi-nghiem:has(#hieu-ung-bold-shadow:checked) .stage-image {
+    filter: drop-shadow(8px 12px 3px rgba(0, 0, 0, 0.85));
+}
+
+.phong-thi-nghiem:has(#hieu-ung-dropshadow:checked) .stage-image {
+    filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.75));
+}
+
+.phong-thi-nghiem:has(#hieu-ung-blur:checked) .stage-image {
+    filter: blur(3px);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-wave:checked) .stage-image {
+    filter: url(#song);
+    transform: skewX(6deg);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-mask:checked) .stage-image {
+    filter: contrast(1.8) brightness(0.85);
+}
+
+.phong-thi-nghiem:has(#hieu-ung-alpha:checked) .stage-image {
+    opacity: 0.4;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .khung-anh {
+        padding: 16px 14px 14px;
+    }
+
+    .tagline {
+        font-size: 22px;
+    }
+
+    .thanh-nut {
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .effect-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b0f12;
+        --page-glow: #151d22;
+        --control-bg: #2a3036;
+        --control-bg-hover: #39424a;
+    }
+
+    :root {
+        color-scheme: dark;
+    }
+}
