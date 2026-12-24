@@ -112,3 +112,27 @@ input[type="checkbox"] {
     font-weight: 500;
     cursor: pointer;
 }
+
+.nhom-nut {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nut-gui {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+.nut-xoa {
+    background-color: var(--reset-bg);
+    color: var(--text);
+}
