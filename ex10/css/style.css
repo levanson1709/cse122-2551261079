@@ -30,7 +30,7 @@ body {
     line-height: 1.5;
 }
 
-.the-form {
+.contact-card {
     width: 100%;
     max-width: 660px;
     background-color: var(--surface);
@@ -39,18 +39,18 @@ body {
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
 }
 
-.dau-form {
+.form-header {
     padding: 20px 26px;
     background-color: var(--primary);
     color: var(--surface);
 }
 
-.dau-form h1 {
+.form-header h1 {
     margin: 0 0 6px;
     font-size: 22px;
 }
 
-.dau-form p {
+.form-header p {
     margin: 0;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.88);
@@ -63,20 +63,20 @@ form {
     gap: 18px;
 }
 
-.dong2-cot {
+.form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
 
-.truong {
+.form-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.truong label,
-.dong-dong-y {
+.form-field label,
+.consent-row {
     font-size: 14px;
     font-weight: 600;
 }
@@ -105,7 +105,7 @@ input[type="checkbox"] {
     accent-color: var(--primary);
 }
 
-.dong-dong-y {
+.consent-row {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -113,7 +113,7 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
-.nhom-nut {
+.button-group {
     display: flex;
     gap: 12px;
 }
@@ -127,12 +127,12 @@ button {
     cursor: pointer;
 }
 
-.nut-gui {
+.btn-submit {
     background-color: var(--primary);
     color: var(--surface);
 }
 
-.nut-xoa {
+.btn-reset {
     background-color: var(--reset-bg);
     color: var(--text);
 }
@@ -145,11 +145,11 @@ textarea:focus {
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-.nut-gui:hover {
+.btn-submit:hover {
     background-color: var(--primary-dark);
 }
 
-.nut-xoa:hover {
+.btn-reset:hover {
     background-color: var(--reset-hover);
 }
 
@@ -164,7 +164,7 @@ button:focus-visible {
         padding: 16px;
     }
 
-    .dau-form {
+    .form-header {
         padding: 18px 20px;
     }
 
@@ -172,15 +172,15 @@ button:focus-visible {
         padding: 20px;
     }
 
-    .dong2-cot {
+    .form-row {
         grid-template-columns: 1fr;
     }
 
-    .nhom-nut {
+    .button-group {
         flex-wrap: wrap;
     }
 
-    .nhom-nut button {
+    .button-group button {
         flex: 1 1 140px;
     }
 }
@@ -195,7 +195,7 @@ button:focus-visible {
         color: #E5E7EB;
     }
 
-    .the-form {
+    .contact-card {
         background-color: #111827;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
@@ -213,17 +213,17 @@ button:focus-visible {
         color: #94A3B8;
     }
 
-    .truong label,
-    .dong-dong-y {
+    .form-field label,
+    .consent-row {
         color: #E5E7EB;
     }
 
-    .nut-xoa {
+    .btn-reset {
         background-color: #334155;
         color: #E5E7EB;
     }
 
-    .nut-xoa:hover {
+    .btn-reset:hover {
         background-color: #475569;
     }
 
