@@ -91,3 +91,18 @@ figcaption {
         grid-template-columns: 1fr;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --bg: #0B1220;
+        --surface: #1E293B;
+        --text: #F1F5F9;
+        --muted: #94A3B8;
+        --caption: #CBD5E1;
+    }
+
+    figure {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+}
