@@ -31,11 +31,11 @@ const kyQuan = [
     }
 ];
 
-const luoiKyQuan = document.querySelector('.luoi-ky-quan');
+const luoiKyQuan = document.querySelector('.wonder-grid');
 
 function taoTheKyQuan(kyQuanItem, viTri) {
     const the = document.createElement('article');
-    the.className = 'the';
+    the.className = 'wonder-card';
 
     const anh = document.createElement('img');
     anh.src = kyQuanItem.anh;
@@ -44,9 +44,9 @@ function taoTheKyQuan(kyQuanItem, viTri) {
     anh.height = 420;
 
     const noiDung = document.createElement('div');
-    noiDung.className = 'noi-dung-the';
+    noiDung.className = 'card-content';
 
-    const tieuDe = document.createElement('h3');
+    const tieuDe = document.createElement('h2');
     tieuDe.textContent = `${viTri + 1}. ${kyQuanItem.ten}`;
 
     const moTa = document.createElement('p');
