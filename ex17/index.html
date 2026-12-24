@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biểu mẫu đăng ký tài khoản có kiểm tra dữ liệu phía trình duyệt bằng JavaScript: họ tên, email, mật khẩu và xác nhận mật khẩu.">
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <form class="the-dk" novalidate>
+            <h1>Đăng ký tài khoản</h1>
+            <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+            <div class="field">
+                <label for="ho-ten">Họ và tên</label>
+                <input type="text" id="ho-ten" name="ho-ten" autocomplete="name" aria-describedby="thong-bao-ho-ten" required>
+                <div class="tb" id="thong-bao-ho-ten" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="thong-bao-email" required>
+                <div class="tb" id="thong-bao-email" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="mat-khau">Mật khẩu</label>
+                <input type="password" id="mat-khau" name="mat-khau" autocomplete="new-password" aria-describedby="thong-bao-mat-khau" required>
+                <div class="tb" id="thong-bao-mat-khau" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+                <label for="xac-nhan-mat-khau">Xác nhận mật khẩu</label>
+                <input type="password" id="xac-nhan-mat-khau" name="xac-nhan-mat-khau" autocomplete="new-password" aria-describedby="thong-bao-xac-nhan-mat-khau" required>
+                <div class="tb" id="thong-bao-xac-nhan-mat-khau" role="status" aria-live="polite"></div>
+            </div>
+
+            <button type="submit">Đăng ký</button>
+        </form>
+    </main>
+    <script src="js/script.js" defer></script>
+</body>
+</html>
