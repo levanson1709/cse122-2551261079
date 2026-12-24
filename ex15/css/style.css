@@ -35,13 +35,13 @@ body {
     line-height: 1.5;
 }
 
-.khung-trang {
+.page-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
 }
 
-.may-tinh {
+.calculator {
     width: 320px;
     max-width: 100%;
     display: flex;
@@ -53,7 +53,7 @@ body {
     box-shadow: 0 20px 50px var(--shadow);
 }
 
-.man-hinh {
+.screen {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -67,7 +67,7 @@ body {
     text-align: right;
 }
 
-.phep-tinh {
+.expression {
     min-height: 22px;
     font-size: 16px;
     line-height: 1.4;
@@ -75,7 +75,7 @@ body {
     opacity: 0.82;
 }
 
-.ket-qua {
+.result {
     min-height: 40px;
     font-size: 34px;
     font-weight: 700;
@@ -83,13 +83,13 @@ body {
     word-break: break-all;
 }
 
-.luoi-phim {
+.keypad {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 9px;
 }
 
-.luoi-phim button {
+.keypad button {
     min-height: 52px;
     padding: 10px 0;
     border: none;
@@ -104,48 +104,48 @@ body {
     transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.luoi-phim .so {
+.keypad .btn-number {
     background-color: var(--num-bg);
 }
 
-.luoi-phim .op {
+.keypad .btn-operator {
     background-color: var(--op-bg);
 }
 
-.luoi-phim .bang {
+.keypad .btn-equals {
     background-color: var(--equal-bg);
 }
 
-.luoi-phim .xoa {
+.keypad .btn-clear {
     background-color: var(--clear-bg);
 }
 
-.luoi-phim .so:hover {
+.keypad .btn-number:hover {
     background-color: var(--num-bg-hover);
 }
 
-.luoi-phim .op:hover {
+.keypad .btn-operator:hover {
     background-color: var(--op-bg-hover);
 }
 
-.luoi-phim .bang:hover {
+.keypad .btn-equals:hover {
     background-color: var(--equal-bg-hover);
 }
 
-.luoi-phim .xoa:hover {
+.keypad .btn-clear:hover {
     background-color: var(--clear-bg-hover);
 }
 
-.luoi-phim button:active {
+.keypad button:active {
     transform: translateY(1px) scale(0.98);
 }
 
-.luoi-phim button:focus-visible {
+.keypad button:focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
-.luoi-phim .rong {
+.keypad .span-two {
     grid-column: span 2;
 }
 
@@ -166,21 +166,21 @@ body {
         padding: 12px;
     }
 
-    .may-tinh {
+    .calculator {
         padding: 12px;
         gap: 12px;
     }
 
-    .man-hinh {
+    .screen {
         min-height: 96px;
         padding: 12px;
     }
 
-    .ket-qua {
+    .result {
         font-size: 30px;
     }
 
-    .luoi-phim button {
+    .keypad button {
         min-height: 46px;
         font-size: 17px;
     }

@@ -1,6 +1,6 @@
 const manHinhPhepTinh = document.getElementById('phep-tinh');
 const manHinhKetQua = document.getElementById('ket-qua');
-const luoiPhim = document.querySelector('.luoi-phim');
+const luoiPhim = document.querySelector('.keypad');
 
 const CAC_PHEP_TOAN = ['+', '−', '×', '÷', '%'];
 
