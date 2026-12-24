@@ -1,0 +1,57 @@
+:root {
+    --primary: #0F766E;
+    --primary-dark: #0B5F59;
+    --surface: #FFFFFF;
+    --page-bg: #F0FDFA;
+    --text: #1F2937;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --reset-bg: #E2E8F0;
+    --reset-hover: #CBD5E1;
+    --focus-ring: rgba(15, 118, 110, 0.25);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.the-form {
+    width: 100%;
+    max-width: 660px;
+    background-color: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.dau-form {
+    padding: 20px 26px;
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+.dau-form h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.dau-form p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+}
