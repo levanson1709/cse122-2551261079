@@ -81,3 +81,23 @@ body {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
 }
+
+@media (max-width: 420px) {
+    body {
+        padding: 16px;
+    }
+
+    .dong-ho {
+        padding: 8px 8px;
+    }
+
+    .dong-ho img {
+        height: 40px;
+    }
+
+    .chao {
+        min-width: 0;
+        padding: 10px 18px;
+        font-size: 19px;
+    }
+}
