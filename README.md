@@ -34,9 +34,9 @@ Sau đó truy cập `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`
 
 Ảnh xem trước:
 
-- [ex10 – Biểu mẫu liên hệ](ex10/screenshots/preview.png)
-- [ex11 – Thư viện ảnh danh thắng](ex11/screenshots/preview.png)
-- [ex12 – Ứng dụng in lịch tờ](ex12/screenshots/preview.png)
+- [ex10 – Biểu mẫu liên hệ](ex10/images/preview.png)
+- [ex11 – Thư viện ảnh danh thắng](ex11/images/preview.png)
+- [ex12 – Ứng dụng in lịch tờ](ex12/images/preview.png)
 
 ## Author
 
