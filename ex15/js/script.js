@@ -286,3 +286,105 @@ function bamNgoac() {
         themMoNgoac();
     }
 }
+
+function xoaHet() {
+    batDauBieuThucMoi();
+    hienThiPhepTinh();
+}
+
+function xoaKyTuCuoi() {
+    if (vuaTinhXong) {
+        xoaHet();
+        return;
+    }
+    bieuThuc = bieuThuc.slice(0, -1);
+    capNhatSauKhiNhap();
+}
+
+function tinhKetQua() {
+    if (bieuThuc === '' || vuaTinhXong) {
+        return;
+    }
+    try {
+        ketQuaCuoi = dinhDangSo(tinhBieuThuc(bieuThuc));
+        manHinhKetQua.textContent = ketQuaCuoi;
+        vuaTinhXong = true;
+    } catch (loi) {
+        ketQuaCuoi = '';
+        manHinhKetQua.textContent = 'Lỗi';
+        vuaTinhXong = true;
+    }
+}
+
+function xuLyNut(nut) {
+    const hanhDong = nut.dataset.hanhDong;
+    if (hanhDong === 'xoa') {
+        xoaHet();
+        return;
+    }
+    if (hanhDong === 'bang') {
+        tinhKetQua();
+        return;
+    }
+    if (hanhDong === 'ngoac') {
+        bamNgoac();
+        return;
+    }
+
+    const kyTu = nut.dataset.giaTri;
+    if (!kyTu) {
+        return;
+    }
+    if (laChuSo(kyTu)) {
+        themChuSo(kyTu);
+    } else if (kyTu === '.') {
+        themDauCham();
+    } else if (laToanTu(kyTu)) {
+        themToanTu(kyTu);
+    }
+}
+
+luoiPhim.addEventListener('click', (suKien) => {
+    const nut = suKien.target.closest('button');
+    if (!nut || !luoiPhim.contains(nut)) {
+        return;
+    }
+    xuLyNut(nut);
+});
+
+document.addEventListener('keydown', (suKien) => {
+    if (suKien.ctrlKey || suKien.metaKey || suKien.altKey) {
+        return;
+    }
+
+    const phim = suKien.key;
+
+    if (/^[0-9]$/.test(phim)) {
+        themChuSo(phim);
+    } else if (phim === '.' || phim === ',') {
+        themDauCham();
+    } else if (phim === '+') {
+        themToanTu('+');
+    } else if (phim === '-') {
+        themToanTu('−');
+    } else if (phim === '*') {
+        themToanTu('×');
+    } else if (phim === '/') {
+        suKien.preventDefault();
+        themToanTu('÷');
+    } else if (phim === '%') {
+        themToanTu('%');
+    } else if (phim === '(') {
+        themMoNgoac();
+    } else if (phim === ')') {
+        themDongNgoac();
+    } else if (phim === 'Enter' || phim === '=') {
+        suKien.preventDefault();
+        tinhKetQua();
+    } else if (phim === 'Escape' || phim === 'c' || phim === 'C') {
+        xoaHet();
+    } else if (phim === 'Backspace') {
+        suKien.preventDefault();
+        xoaKyTuCuoi();
+    }
+});
