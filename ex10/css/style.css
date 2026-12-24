@@ -157,3 +157,30 @@ button:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
+
+@media (max-width: 640px) {
+    body {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .dau-form {
+        padding: 18px 20px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .dong2-cot {
+        grid-template-columns: 1fr;
+    }
+
+    .nhom-nut {
+        flex-wrap: wrap;
+    }
+
+    .nhom-nut button {
+        flex: 1 1 140px;
+    }
+}
