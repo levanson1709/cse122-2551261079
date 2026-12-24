@@ -10,7 +10,7 @@ function taoAnhSo(chuSo) {
 }
 
 function taoAnhHaiCham(dangAn) {
-    const lop = dangAn ? 'hai-cham an' : 'hai-cham';
+    const lop = dangAn ? 'colon is-hidden' : 'colon';
     return `<img class="${lop}" src="images/haicham.gif" alt="" width="40" height="52">`;
 }
 
