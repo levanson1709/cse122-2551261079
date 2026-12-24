@@ -4,11 +4,24 @@
 
 Trang thư viện ảnh nền tối hiển thị 6 danh thắng tiêu biểu của Việt Nam bằng cặp thẻ ngữ nghĩa `<figure>` và `<figcaption>`:
 
-- Nền trang `#0f172a`, chữ `#e2e8f0`, mô tả phụ `#94a3b8`; khung `.thu-vien` rộng tối đa 1000px căn giữa.
-- Lưới `.luoianh` 3 cột × 2 hàng bằng `grid-template-columns: repeat(3, 1fr)`, khoảng cách 18px.
+- Nền trang `#0f172a`, chữ `#e2e8f0`, mô tả phụ `#94a3b8`; khung `.gallery` rộng tối đa 1000px căn giữa, tiêu đề trong `.page-header`.
+- Lưới `.photo-grid` (thẻ `section` có `aria-label`) 3 cột × 2 hàng bằng `grid-template-columns: repeat(3, 1fr)`, khoảng cách 18px.
 - Mỗi `<figure>` nền `#1e293b`, bo góc 10px, `margin: 0`; ảnh rộng 100%, cao đồng đều 170px với `object-fit: cover` nên không bị méo hình dù kích thước gốc khác nhau.
 - `<figcaption>` màu `#cbd5e1`, cỡ 13px, padding `10px 14px`.
-- Responsive: 2 cột dưới 800px và 1 cột dưới 540px.
+- Toàn bộ tên class dùng tiếng Anh, có `<meta name="description">`, responsive 2 cột dưới 800px và 1 cột dưới 540px; hỗ trợ dark mode bằng `@media (prefers-color-scheme: dark)`.
+
+## Installation
+
+Không cần cài thêm thư viện vì bài dùng HTML và CSS thuần. Cần trình duyệt hiện đại (Chrome, Edge, Firefox, Safari); Node.js chỉ cần nếu muốn chạy static server.
+
+```bash
+git clone https://github.com/levanson1709/cse122-2551261079.git
+cd cse122-2551261079
+npm install
+npm start
+```
+
+Sau đó mở `http://localhost:3000/ex11/` trên trình duyệt. Cách nhanh khác là mở trực tiếp `ex11/index.html` trong trình duyệt.
 
 ## Usage
 
@@ -32,6 +45,17 @@ ex11/
 │   └── preview.png
 └── readme.md
 ```
+
+## Testing
+
+Kiểm tra thủ công trên trình duyệt:
+
+- Mở trang thấy tiêu đề “Thư viện ảnh danh thắng Việt Nam”, mô tả phụ và đủ 6 thẻ `<figure>` với ảnh + `<figcaption>` “Hình 1…” đến “Hình 6…”.
+- Tất cả ảnh tải thành công, có `alt` mô tả, thuộc tính `width`/`height`, hiển thị đồng đều cao 170px và không méo (nhờ `object-fit: cover`).
+- Ở màn hình rộng: lưới 3 cột × 2 hàng, khoảng cách 18px, nền tối `#0f172a`, thẻ ảnh nền `#1e293b`.
+- Thu nhỏ dưới 800px: lưới còn 2 cột; dưới 540px: còn 1 cột, tiêu đề giảm còn 22px, không tràn ngang.
+- Kiểm tra HTML ngữ nghĩa: `main.gallery` → `header.page-header` (h1) + `section.photo-grid` chứa các `figure/figcaption`.
+- Bật chế độ tối của hệ điều hành/trình duyệt: nền tối hơn nhẹ (`#0B1220`), chữ và caption vẫn tương phản tốt.
 
 ## Screenshots
 
