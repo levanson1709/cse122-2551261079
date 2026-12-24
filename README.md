@@ -18,6 +18,9 @@ Repository chứa các bài tập HTML5/CSS3/JavaScript của học phần **CSE
 | `ex10` | Biểu mẫu liên hệ khách hàng | Form HTML5, label liên kết, lưới 2 cột, responsive |
 | `ex11` | Thư viện ảnh danh thắng Việt Nam | `figure`/`figcaption`, lưới 3 cột, ảnh đồng cao 170px |
 | `ex12` | Ứng dụng in lịch tờ | `Date`, `Intl.DateTimeFormat`, submit `preventDefault()` |
+| `ex13` | Đồng hồ số điện tử thời gian thực | `setInterval`, tách hàng chục/đơn vị, ảnh GIF LED nhấp nháy |
+| `ex14` | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam | Kết xuất thẻ từ mảng đối tượng, CSS Grid 3 cột × 2 hàng |
+| `ex15` | Máy tính bỏ túi đơn giản | CSS Grid 4×5, parser biểu thức an toàn không dùng `eval` |
 | `ex25` | Demo navbar Bootstrap 5 | Bootstrap CDN, SVG icon |
 
 Các bài từ `ex09` trở đi đều có `readme.md` riêng kèm ảnh chụp giao diện, dùng CSS variables và có `@media` query cho màn hình nhỏ.
@@ -30,13 +33,16 @@ Mở trực tiếp tệp `index.html` của từng bài bằng trình duyệt, h
 npx serve .
 ```
 
-Sau đó truy cập `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`…
+Sau đó truy cập `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`…
 
 Ảnh xem trước:
 
 - [ex10 – Biểu mẫu liên hệ](ex10/images/preview.png)
 - [ex11 – Thư viện ảnh danh thắng](ex11/images/preview.png)
 - [ex12 – Ứng dụng in lịch tờ](ex12/images/preview.png)
+- [ex13 – Đồng hồ số thời gian thực](ex13/images/preview.png)
+- [ex14 – 6 kỳ quan thiên nhiên Việt Nam](ex14/images/preview.png)
+- [ex15 – Máy tính bỏ túi](ex15/images/preview.png)
 
 ## Author
 
