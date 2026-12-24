@@ -21,9 +21,10 @@ Repository chứa các bài tập HTML5/CSS3/JavaScript của học phần **CSE
 | `ex13` | Đồng hồ số điện tử thời gian thực | `setInterval`, tách hàng chục/đơn vị, ảnh GIF LED nhấp nháy |
 | `ex14` | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam | Kết xuất thẻ từ mảng đối tượng, CSS Grid 3 cột × 2 hàng |
 | `ex15` | Máy tính bỏ túi đơn giản | CSS Grid 4×5, parser biểu thức an toàn không dùng `eval` |
+| `ex16` | Ứng dụng quản lý việc cần làm (To-do List) | DOM động với `DocumentFragment`, ủy quyền sự kiện, trạng thái `.done`, đếm việc chưa hoàn thành, dark mode |
 | `ex25` | Demo navbar Bootstrap 5 | Bootstrap CDN, SVG icon |
 
-Các bài từ `ex09` trở đi đều có `readme.md` riêng gồm các mục Description, Installation, Usage, Testing, Screenshots, Author kèm ảnh chụp trong `images/preview.png`; dùng CSS variables, `@media` responsive và `@media (prefers-color-scheme: dark)` cho dark mode. Từ `ex10` trở đi, toàn bộ tên class CSS dùng tiếng Anh, trang có `<meta name="description">`, script (nếu có) nạp bằng `defer`; riêng `ex12` có nhãn hiển thị trực quan, khối `section` ngữ nghĩa, vùng thông báo lỗi nội tuyến và kiểm tra chặt Ngày/Tháng/Năm.
+Các bài từ `ex09` trở đi đều có `readme.md` riêng gồm các mục Description, Installation, Usage, Testing, Screenshots, Author kèm ảnh chụp trong `images/preview.png`; dùng CSS variables, `@media` responsive và `@media (prefers-color-scheme: dark)` cho dark mode. Từ `ex10` đến `ex15`, toàn bộ tên class CSS dùng tiếng Anh, trang có `<meta name="description">`, script (nếu có) nạp bằng `defer`; riêng `ex12` có nhãn hiển thị trực quan, khối `section` ngữ nghĩa, vùng thông báo lỗi nội tuyến và kiểm tra chặt Ngày/Tháng/Năm. Bài `ex16` dùng đúng tên class tiếng Việt theo yêu cầu của đề (`.ung-dung`, `.thanh-nhap`, `.o-kiem`, `.ten-viec`, `.nut-xoa`, `.chan-trang`, `li.done`) nhưng tên thư mục/tệp vẫn đặt bằng tiếng Anh.
 
 ## Installation
 
@@ -45,7 +46,7 @@ cse122-2551261079/
 ├── package.json     # metadata + script start/serve
 ├── .gitignore       # bỏ qua node_modules/, .env, dist/, .vscode/...
 ├── README.md
-└── ex01/ ... ex15/, ex25/
+└── ex01/ ... ex16/, ex25/
 ```
 
 ## Usage
@@ -57,7 +58,7 @@ npm start
 # hoặc: npx serve .
 ```
 
-Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`.
+Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`, `http://localhost:3000/ex16/`.
 
 Ảnh xem trước:
 
@@ -68,6 +69,7 @@ Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`
 - [ex13 – Đồng hồ số thời gian thực](ex13/images/preview.png)
 - [ex14 – 6 kỳ quan thiên nhiên Việt Nam](ex14/images/preview.png)
 - [ex15 – Máy tính bỏ túi](ex15/images/preview.png)
+- [ex16 – Danh sách việc cần làm](ex16/images/preview.png)
 
 ## Testing
 
@@ -82,7 +84,8 @@ Mỗi bài có mục **Testing** chi tiết trong `exNN/readme.md`. Một số t
 | `ex13` | 8 ảnh GIF hiển thị đúng `hh:mm:ss`; giây tăng mỗi giây; dấu hai chấm ẩn ở giây lẻ (class `colon is-hidden`); lời chào đúng khung giờ; responsive <420px |
 | `ex14` | Sinh đủ 6 thẻ `article.wonder-card`; tiêu đề là `h2` (không còn `h3`); ảnh có `alt`, `width`/`height`; lưới 3 → 2 → 1 cột; hover nâng thẻ |
 | `ex15` | `12 + 8 × 3 = 36`; `(2 + 3) × 4 = 20`; `2 × (3 + 4) = 14`; `10 % 3 = 1`; `0.1 + 0.2 = 0.3`; `1 ÷ 0 = Lỗi`; `C`/`Esc` xóa sạch; `Backspace` xóa ký tự cuối; bàn phím vật lý hoạt động |
-| Toàn repo | Không còn class tiếng Việt ở `ex10`–`ex15`; script có `defer`; có `<meta name="description">`; bật dark mode hệ điều hành không làm mất màu đặc trưng của đề bài |
+| `ex16` | Khởi tạo 3 việc, việc đầu `.done`, chân trang "Còn 2 việc chưa hoàn thành"; thêm việc xóa trắng ô nhập; nhập toàn khoảng trắng bị bỏ qua; bấm dòng/ô kiểm đảo `.done`; nút Xoá xóa đúng việc; chân trang cập nhật theo số việc chưa xong |
+| Toàn repo | Không còn class tiếng Việt ở `ex10`–`ex15` (`ex16` dùng tên class tiếng Việt theo đúng yêu cầu của đề); script có `defer`; có `<meta name="description">`; bật dark mode hệ điều hành không làm mất màu đặc trưng của đề bài |
 
 ## Author
 
