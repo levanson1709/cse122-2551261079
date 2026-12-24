@@ -1,3 +1,4 @@
+const form = document.getElementById('formlich');
 const ketQua = document.getElementById('ketqua');
 const loiChao = document.getElementById('loi-chao');
 
@@ -32,6 +33,33 @@ function capNhatLoiChao() {
 
     loiChao.textContent = thongDiep;
 }
+
+function kiemTraNgay(ngay, thang, nam) {
+    const ngayDoiTuong = new Date(nam, thang - 1, ngay);
+    const hopLe = ngayDoiTuong.getFullYear() === nam
+        && ngayDoiTuong.getMonth() === thang - 1
+        && ngayDoiTuong.getDate() === ngay;
+    return hopLe ? ngayDoiTuong : null;
+}
+
+oNgay.addEventListener('input', () => oNgay.setCustomValidity(''));
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const ngay = Number(oNgay.value);
+    const thang = Number(oThang.value);
+    const nam = Number(oNam.value);
+    const ngayDoiTuong = kiemTraNgay(ngay, thang, nam);
+
+    if (!ngayDoiTuong) {
+        oNgay.setCustomValidity('Ngày không hợp lệ với tháng và năm đã chọn.');
+        oNgay.reportValidity();
+        return;
+    }
+
+    inLich(ngay, thang, nam, ngayDoiTuong);
+});
 
 const homNay = new Date();
 oNgay.value = homNay.getDate();
