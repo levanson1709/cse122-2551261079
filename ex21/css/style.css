@@ -215,3 +215,106 @@ body {
     border-radius: 6px;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
 }
+
+.sidebar-nav a:hover {
+    background-color: var(--nav-hover);
+    padding-left: 22px;
+}
+
+.sidebar-nav a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.subnav-box a:hover {
+    color: var(--red-primary);
+    text-decoration: underline;
+}
+
+.subnav-box a:focus-visible {
+    outline: 2px solid var(--red-primary);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+@media (max-width: 900px) {
+    .portal-grid {
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "banner banner"
+            "menu main"
+            "qc qc";
+    }
+
+    .ad-sidebar {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 16px;
+    }
+}
+
+@media (max-width: 680px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "main"
+            "qc";
+    }
+
+    .banner {
+        padding: 14px 16px;
+    }
+
+    .banner h1 {
+        font-size: 19px;
+    }
+
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav li {
+        flex: 1 1 50%;
+    }
+
+    .sidebar-nav a {
+        padding: 10px 14px;
+        border-right: 1px solid var(--nav-divider);
+    }
+
+    .sidebar-nav a:hover {
+        padding-left: 14px;
+    }
+
+    .main-content {
+        padding: 18px 16px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --surface: #111827;
+        --page-bg: #0B1220;
+        --text: #E5E7EB;
+        --muted: #CBD5E1;
+        --border: #334155;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .main-content h2 {
+        color: #F87171;
+    }
+
+    .ad-sidebar {
+        background-color: #0F172A;
+    }
+}
