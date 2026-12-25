@@ -1,15 +1,24 @@
-body{
+:root {
+    --primary: #1565C0;
+    --accent: #C62828;
+    --white: #FFFFFF;
+    --page-bg: #FFFFFF;
+    --text: #000000;
+}
+
+body {
     width: 60%;
     margin: 0 auto;
- 
-    
+    background-color: var(--page-bg);
+    color: var(--text);
 }
-.head{
-    color: #1565C0;
-    font-size: 26px/ 0.7rem;
+
+.head {
+    color: var(--primary);
     text-align: center;
     line-height: 0.5;
 }
+
 img {
     width: 100%;
     height: 280px;
@@ -18,23 +27,61 @@ img {
     display: block;
     margin: 16px 0;
 }
-.noidung::first-letter{
-    float:left ;
-    color: #C62828 ;
+
+.noidung::first-letter {
+    float: left;
+    color: var(--accent);
     font-size: 3rem;
     font-weight: bold;
     line-height: 0.85;
     padding: 0.1rem 0.35rem 0 0;
 }
-.tieude{
+
+.tieude {
     text-align: right;
-    background-color: #1565C0;
-    color: white;
+    background-color: var(--primary);
+    color: var(--white);
 }
-span{
+
+span {
     font-weight: bold;
 }
-p{
+
+p {
     line-height: 2;
     font-size: 18px;
+}
+
+@media (max-width: 720px) {
+    body {
+        width: calc(100% - 32px);
+    }
+
+    .head {
+        line-height: 1.2;
+    }
+
+    img {
+        height: 190px;
+    }
+
+    p {
+        line-height: 1.7;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --primary: #60A5FA;
+        --accent: #F87171;
+        --page-bg: #0B1220;
+        --text: #E2E8F0;
+    }
+
+    .tieude {
+        background-color: #1D4ED8;
+        color: #FFFFFF;
+    }
 }
