@@ -1,39 +1,100 @@
-body{
-    background-color: #FAF3E0;
+:root {
+    --accent: #E65100;
+    --accent-dark: #9A3412;
+    --page-bg: #FAF3E0;
+    --table-bg: #FFFFFF;
+    --row-alt: #FDF8EF;
+    --border: #E0D6C2;
+    --text: #000000;
+    --heading-text: #FFFFFF;
+    --shadow: rgba(0, 0, 0, 0.08);
 }
-h1{
-    color: #E65100;
+
+body {
+    margin: 0;
+    padding: 8px;
+    background-color: var(--page-bg);
+    color: var(--text);
+}
+
+h1 {
+    color: var(--accent);
     font-size: 26px;
     text-align: center;
 }
-.bocuc{
+
+.bocuc {
     display: grid;
-    grid-template-columns: 220px 1fr ;
+    grid-template-columns: 220px 1fr;
     gap: 24px;
 }
-table{
+
+.bocuc img {
+    max-width: 100%;
+    height: auto;
+}
+
+table {
     width: 100%;
-    background-color: #FFFFFF;
+    background-color: var(--table-bg);
     border-collapse: collapse;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    border-color: #E0D6C2;
+    box-shadow: 0 8px 20px var(--shadow);
+    border-color: var(--border);
     font-size: 17px;
     font-weight: 520;
 }
-td:nth-child(1){
+
+td:nth-child(1) {
     text-align: center;
 }
-th:nth-child(2){
+
+th:nth-child(2) {
     text-align: left;
 }
-tbody tr:nth-child(even){
-    background-color: #FDF8EF;
+
+tbody tr:nth-child(even) {
+    background-color: var(--row-alt);
 }
-thead{
-    background-color: #E65100;
-    color: #FFFFFF;
+
+thead {
+    background-color: var(--accent);
+    color: var(--heading-text);
     padding: 9px 12px;
 }
-th ,td{
-    border-bottom: 1px solid #E0D6C2;
+
+th,
+td {
+    border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+    .bocuc {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .bocuc img {
+        width: 180px;
+    }
+
+    table {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --accent: #FB923C;
+        --page-bg: #12100E;
+        --table-bg: #1F2937;
+        --row-alt: #263449;
+        --border: #374151;
+        --text: #E5E7EB;
+        --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    thead {
+        background-color: var(--accent-dark);
+    }
 }
