@@ -2,6 +2,7 @@ const form = document.getElementById('formlich');
 const ketQua = document.getElementById('ketqua');
 const loiChao = document.getElementById('loi-chao');
 const thongBao = document.getElementById('error-message');
+const thongBaoTrangThai = document.getElementById('status-message');
 
 const oNgay = document.getElementById('ngay');
 const oThang = document.getElementById('thang');
@@ -14,13 +15,21 @@ const khungNgay = ketQua.querySelector('.day');
 const khungThu = ketQua.querySelector('.weekday');
 
 const dinhDangThu = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' });
+const MAU_SO_NGUYEN = /^\d+$/;
 
-function inLich(ngay, thang, nam, ngayDoiTuong) {
+function inLich(ngay, thang, nam, ngayDoiTuong, congBoTrangThai = false) {
     const tenThu = dinhDangThu.format(ngayDoiTuong);
+    const thuHienThi = tenThu.charAt(0).toUpperCase() + tenThu.slice(1);
+
     khungNam.textContent = nam;
     khungThang.textContent = `Tháng ${thang}`;
     khungNgay.textContent = ngay;
-    khungThu.textContent = tenThu.charAt(0).toUpperCase() + tenThu.slice(1);
+    khungThu.textContent = thuHienThi;
+    ketQua.setAttribute('aria-label', `Tờ lịch ${thuHienThi}, ngày ${ngay} tháng ${thang} năm ${nam}`);
+
+    if (congBoTrangThai && thongBaoTrangThai) {
+        thongBaoTrangThai.textContent = `Đã cập nhật lịch: ${thuHienThi}, ngày ${ngay} tháng ${thang} năm ${nam}.`;
+    }
 }
 
 function capNhatLoiChao() {
@@ -46,50 +55,67 @@ function kiemTraNgay(ngay, thang, nam) {
 
 function xoaThongBao() {
     thongBao.textContent = '';
-    cacOTruong.forEach((oTruong) => oTruong.removeAttribute('aria-invalid'));
+    cacOTruong.forEach((oTruong) => {
+        oTruong.removeAttribute('aria-invalid');
+        oTruong.removeAttribute('aria-describedby');
+    });
 }
 
 function baoLoi(thongDiep, oLoi) {
+    if (thongBaoTrangThai) {
+        thongBaoTrangThai.textContent = '';
+    }
     thongBao.textContent = thongDiep;
-    cacOTruong.forEach((oTruong) => oTruong.removeAttribute('aria-invalid'));
+    cacOTruong.forEach((oTruong) => {
+        oTruong.removeAttribute('aria-invalid');
+        oTruong.removeAttribute('aria-describedby');
+    });
     if (oLoi) {
         oLoi.setAttribute('aria-invalid', 'true');
+        oLoi.setAttribute('aria-describedby', 'error-message');
         oLoi.focus();
     }
 }
 
+function docSoNguyenHopLe(oTruong, tenTruong, min, max) {
+    if (oTruong.validity && oTruong.validity.badInput) {
+        baoLoi(`${tenTruong} phải là số nguyên từ ${min} đến ${max}.`, oTruong);
+        return null;
+    }
+
+    const chuoi = oTruong.value.trim();
+    if (chuoi === '') {
+        baoLoi(`Vui lòng nhập ${tenTruong}.`, oTruong);
+        return null;
+    }
+
+    if (!MAU_SO_NGUYEN.test(chuoi)) {
+        baoLoi(`${tenTruong} phải là số nguyên từ ${min} đến ${max}.`, oTruong);
+        return null;
+    }
+
+    const giaTri = Number(chuoi);
+    if (!Number.isInteger(giaTri) || giaTri < min || giaTri > max) {
+        baoLoi(`${tenTruong} phải là số nguyên từ ${min} đến ${max}.`, oTruong);
+        return null;
+    }
+
+    return giaTri;
+}
+
 function kiemTraNhap() {
-    const chuoiNgay = oNgay.value.trim();
-    const chuoiThang = oThang.value.trim();
-    const chuoiNam = oNam.value.trim();
-
-    if (chuoiNgay === '') {
-        baoLoi('Vui lòng nhập Ngày.', oNgay);
-        return null;
-    }
-    if (chuoiThang === '') {
-        baoLoi('Vui lòng nhập Tháng.', oThang);
-        return null;
-    }
-    if (chuoiNam === '') {
-        baoLoi('Vui lòng nhập Năm.', oNam);
+    const ngay = docSoNguyenHopLe(oNgay, 'Ngày', 1, 31);
+    if (ngay === null) {
         return null;
     }
 
-    const ngay = Number(chuoiNgay);
-    const thang = Number(chuoiThang);
-    const nam = Number(chuoiNam);
+    const thang = docSoNguyenHopLe(oThang, 'Tháng', 1, 12);
+    if (thang === null) {
+        return null;
+    }
 
-    if (!Number.isInteger(ngay) || ngay < 1 || ngay > 31) {
-        baoLoi('Ngày phải là số nguyên từ 1 đến 31.', oNgay);
-        return null;
-    }
-    if (!Number.isInteger(thang) || thang < 1 || thang > 12) {
-        baoLoi('Tháng phải là số nguyên từ 1 đến 12.', oThang);
-        return null;
-    }
-    if (!Number.isInteger(nam) || nam < 1900 || nam > 2100) {
-        baoLoi('Năm phải là số nguyên từ 1900 đến 2100.', oNam);
+    const nam = docSoNguyenHopLe(oNam, 'Năm', 1900, 2100);
+    if (nam === null) {
         return null;
     }
 
@@ -117,7 +143,7 @@ form.addEventListener('submit', (event) => {
     }
 
     xoaThongBao();
-    inLich(ngay, thang, nam, ngayDoiTuong);
+    inLich(ngay, thang, nam, ngayDoiTuong, true);
 });
 
 const homNay = new Date();
