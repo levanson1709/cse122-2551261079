@@ -12,6 +12,7 @@ const chanTrang = document.querySelector('.chan-trang');
 function taoMucCongViec(congViec, viTri) {
     const muc = document.createElement('li');
     muc.dataset.viTri = viTri;
+    muc.tabIndex = 0;
 
     if (congViec.hoanThanh) {
         muc.classList.add('done');
@@ -76,6 +77,28 @@ danhSach.addEventListener('click', (suKien) => {
     }
 
     veDanhSach();
+});
+
+danhSach.addEventListener('keydown', (suKien) => {
+    if (suKien.key !== 'Enter' && suKien.key !== ' ') {
+        return;
+    }
+
+    const muc = suKien.target.closest('li');
+    if (!muc || suKien.target !== muc) {
+        return;
+    }
+
+    suKien.preventDefault();
+
+    const viTri = Number(muc.dataset.viTri);
+    danhSachCongViec[viTri].hoanThanh = !danhSachCongViec[viTri].hoanThanh;
+    veDanhSach();
+
+    const mucSauKhiVe = danhSach.querySelector(`li[data-vi-tri="${viTri}"]`);
+    if (mucSauKhiVe) {
+        mucSauKhiVe.focus();
+    }
 });
 
 veDanhSach();
