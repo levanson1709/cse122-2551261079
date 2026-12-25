@@ -1,0 +1,62 @@
+:root {
+    --page-bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --indigo: #4F46E5;
+    --indigo-dark: #4338CA;
+    --tag-bg: #EEF2FF;
+    --tag-text: #4338CA;
+    --btn-bg: #F1F5F9;
+    --btn-hover: #E2E8F0;
+    --card-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    --hot-shadow: 0 18px 40px rgba(79, 70, 229, 0.22);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 44px 20px;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.pricing-shell {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
