@@ -42,6 +42,7 @@ function taoTheKyQuan(kyQuanItem, viTri) {
     anh.alt = `Kỳ quan ${kyQuanItem.ten}`;
     anh.width = 640;
     anh.height = 420;
+    anh.decoding = 'async';
 
     const noiDung = document.createElement('div');
     noiDung.className = 'card-content';
