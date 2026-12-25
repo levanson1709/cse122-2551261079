@@ -8,7 +8,7 @@ Trang bài viết tĩnh về hoa bông điên điển, dùng HTML5 và CSS3 thu�
 - Tiêu đề `<h1>Bông điên điển<span>Món ngon mùa nước nổi</span></h1>`: dòng chính cỡ 30px, đậm, màu cam đất `#E65100`, font sans-serif; dòng phụ `span` hiển thị dạng khối, cỡ `0.6em`, chữ thường.
 - Bố cục hai cột `.cot-bai` dùng CSS Grid `grid-template-columns: 2fr 1fr; gap: 24px; align-items: start`: cột trái `.left-column` chứa 2 đoạn văn, cột phải là ảnh minh họa `.article-image`.
 - Đoạn văn dùng font serif (Palatino), cỡ 16px, `line-height: 1.75`, căn đều hai bên; chữ cái đầu đoạn đầu tiên dùng `::first-letter` làm drop cap màu `#E65100`, cỡ `3rem`, đậm, thả nổi bên trái.
-- Ảnh minh họa `images/Dienien.jpg` (800×600) luôn có `alt="Bông điên điển"`, `width="600"`, `height="400"`, bo góc 8px, đổ bóng.
+- Ảnh minh họa `images/Dienien.jpg` (800×600) luôn có `alt="Bông điên điển"`, `width="600"`, `height="400"`, `decoding="async"`, bo góc 8px, đổ bóng.
 - Hộp phụ `<aside class="hop-phu">` với `<h2>Hương vị miền Nam</h2>`: `margin-top: 20px`, nền xanh nhạt `#f4fbf4`, viền `2px solid #2E7D32`, bo góc 8px, padding `16px 20px`; tiêu đề in nghiêng màu xanh `#2E7D32`, cỡ `1.05rem`.
 - Danh sách 7 món trong `.hop-phu ul` chia hai cột bằng `columns: 2; column-gap: 32px;`, `line-height: 1.9`, mỗi `li` có `break-inside: avoid` để không bị cắt dòng (4 mục cột trái, 3 mục cột phải).
 - Nội dung giữ đúng nguyên văn hai đoạn văn và 7 mục "Hương vị miền Nam" theo đề bài.
