@@ -1,59 +1,138 @@
-header{
-    color: #1668C1;
+:root {
+    --primary: #1668C1;
+    --primary-strong: #1D4ED8;
+    --page-bg: #FFFFFF;
+    --sidebar-bg: #F5FAFF;
+    --text: #000000;
+    --heading-text: #FFFFFF;
+    --line: rgba(0, 0, 0, 0.15);
 }
-img{
+
+body {
+    margin: 0;
+    padding: 8px;
+    background-color: var(--page-bg);
+    color: var(--text);
+}
+
+header {
+    color: var(--primary);
+}
+
+img {
     width: 140px;
 }
-.bocuc{
+
+.bocuc {
     display: grid;
     grid-template-columns: 210px 1fr;
 }
-h2{
-    background-color:#1668C1;
-    color: white;
+
+h2 {
+    background-color: var(--primary);
+    color: var(--heading-text);
     border-radius: 4px;
     font-size: 20px;
     font-weight: normal;
 }
-h3{
-    color:#1668C1
+
+h3 {
+    color: var(--primary);
 }
-nav a{
+
+nav a {
     text-decoration: none;
-    color:#1668C1;
-  
+    color: var(--primary);
 }
-li{
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+li {
     list-style-type: none;
-  
 }
-ul{
+
+ul {
     padding-left: 0;
 }
-.baiviet{
-    img{
-        float: right;
-        border-radius: 7px;
-        height: 100px;
-        object-fit: cover;
-    }
+
+.baiviet {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap:20px ;
+    gap: 20px;
     padding: 12px 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid var(--line);
+}
 
+.baiviet img {
+    float: right;
+    border-radius: 7px;
+    height: 100px;
+    object-fit: cover;
 }
-aside{
-    border-right: 1px solid rgba(0, 0, 0, 0.15);
-    background-color:#F5FAFF ;
+
+aside {
+    border-right: 1px solid var(--line);
+    background-color: var(--sidebar-bg);
 }
-main{
+
+main {
     padding: 15px;
 }
-hr{
+
+hr {
     border: none;
     height: 3.5px;
-    background-color: #1668C1;
+    background-color: var(--primary);
+}
+
+@media (max-width: 720px) {
+    .bocuc {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    img {
+        width: 110px;
+    }
+
+    .baiviet img {
+        height: 80px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --primary: #60A5FA;
+        --page-bg: #0B1220;
+        --sidebar-bg: #111827;
+        --text: #E2E8F0;
+        --line: #334155;
+    }
+
+    h2 {
+        background-color: var(--primary-strong);
+        color: #FFFFFF;
+    }
+
+    hr {
+        background-color: var(--primary-strong);
+    }
 }
