@@ -1,43 +1,111 @@
-body{
-    background: linear-gradient(180deg, #7ec8e3,#0a5c8a);
-    min-height: 100vh ;
+:root {
+    --sky: #7ec8e3;
+    --sea: #0a5c8a;
+    --dark: #0b3d5c;
+    --white: #FFFFFF;
+    --card: rgba(255, 255, 255, 0.95);
+    --text: #000000;
+    --shadow: rgba(0, 0, 0, 0.55);
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, var(--sky), var(--sea));
+    min-height: 100vh;
     text-align: center;
     display: flex;
-    justify-self: center;
+    justify-content: center;
     align-items: center;
 }
-.baiviet{
-    background-color: rgba(255,255,255,0.95);
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.baiviet {
+    box-sizing: border-box;
+    background-color: var(--card);
+    color: var(--text);
     width: 700px;
+    max-width: 100%;
     border-radius: 10px;
     padding: 28px;
-    box-shadow: 10px 15px 30px rgba(0, 0, 0, 0.55);
+    box-shadow: 10px 15px 30px var(--shadow);
 }
-.sapo{
-    background-color: #0b3d5c;
-    color: #FFFFFF;
+
+.sapo {
+    background-color: var(--dark);
+    color: var(--white);
     font-style: italic;
-    padding: 14px 18px ;
+    padding: 14px 18px;
     border-radius: 6px;
 }
-img{
+
+img {
     float: right;
-    
     width: 200px;
+    height: auto;
     margin-left: 20px;
     border-radius: 8px;
 }
-h1{
-    color: #0b3d5c;
+
+h1 {
+    color: var(--dark);
 }
-p{
+
+p {
     text-align: justify;
 }
-p.thanbai::first-letter{
-    color :#0b3d5c;
+
+p.thanbai::first-letter {
+    color: var(--dark);
     font-size: 3rem;
     font-weight: bold;
-    float: left ;
+    float: left;
     line-height: 0.85;
     padding: 0.1rem 0.4rem 0 0;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 16px 12px;
+        align-items: flex-start;
+    }
+
+    .baiviet {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    img {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto 12px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --sky: #164E63;
+        --sea: #082F49;
+        --dark: #7DD3FC;
+        --card: rgba(15, 23, 42, 0.95);
+        --text: #E2E8F0;
+        --shadow: rgba(0, 0, 0, 0.7);
+    }
+
+    .sapo {
+        background-color: #0C4A6E;
+        color: #E0F2FE;
+    }
 }
