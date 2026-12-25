@@ -214,7 +214,7 @@ function themToanTu(kyTu) {
         if (ketQuaCuoi === '') {
             return;
         }
-        bieuThuc = ketQuaCuoi;
+        bieuThuc = ketQuaCuoi.replace('-', '−');
         vuaTinhXong = false;
     }
 
@@ -239,7 +239,18 @@ function themToanTu(kyTu) {
         if (kyTu === '−' && cuoi !== '−') {
             bieuThuc += '−';
         } else {
-            bieuThuc = bieuThuc.slice(0, -1) + kyTu;
+            const truocCuoi = bieuThuc.slice(-2, -1);
+            if (bieuThuc.length === 1 || truocCuoi === '(') {
+                if (kyTu === '−') {
+                    return;
+                }
+                return;
+            }
+            if (laToanTu(truocCuoi)) {
+                bieuThuc = bieuThuc.slice(0, -2) + kyTu;
+            } else {
+                bieuThuc = bieuThuc.slice(0, -1) + kyTu;
+            }
         }
     } else {
         bieuThuc += kyTu;
