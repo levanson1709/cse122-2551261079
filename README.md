@@ -16,7 +16,7 @@ Repository chứa các bài tập HTML5/CSS3/JavaScript của học phần **CSE
 | `ex08` | Trang tin “Ai? Cái gì? Ở đâu?” | Sidebar + main, anchor nội trang |
 | `ex09` | CV online 2 cột | Grid `280px 1fr`, avatar chữ tròn, chip kỹ năng, dark mode |
 | `ex10` | Biểu mẫu liên hệ khách hàng | Form HTML5, label liên kết, lưới 2 cột, responsive, dark mode |
-| `ex11` | Thư viện ảnh danh thắng Việt Nam | `figure`/`figcaption`, lưới 3 cột, ảnh đồng cao 170px, dark mode |
+| `ex11` | Thư viện ảnh danh thắng Việt Nam | `figure`/`figcaption`, lưới 3 cột, ảnh đồng cao 170px, `loading="lazy"`, hover nhấc thẻ, footer nguồn ảnh, dark mode |
 | `ex12` | Ứng dụng in lịch tờ | `Date`, `Intl.DateTimeFormat`, kiểm tra ngày, lỗi nội tuyến, dark mode |
 | `ex13` | Đồng hồ số điện tử thời gian thực | `setInterval`, tách hàng chục/đơn vị, ảnh GIF LED nhấp nháy |
 | `ex14` | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam | Kết xuất thẻ từ mảng đối tượng, CSS Grid 3 cột × 2 hàng |
@@ -86,8 +86,8 @@ Mỗi bài có mục **Testing** chi tiết trong `exNN/readme.md`. Một số t
 | Bài | Kiểm thử tiêu biểu |
 | --- | --- |
 | `ex09` | Bố cục 2 cột → 1 cột dưới 720px; 5 chip kỹ năng; focus/hover liên kết; dark mode |
-| `ex10` | Bỏ trống trường bắt buộc bị chặn; email sai định dạng; điện thoại `0987 654 321` hợp lệ / `abc` bị chặn; nút Nhập lại xóa sạch; 2 cột → 1 cột dưới 640px |
-| `ex11` | Đủ 6 `figure/figcaption`; ảnh tải được, có `alt`, cao 170px; lưới 3 → 2 cột (<800px) → 1 cột (<540px) |
+| `ex10` | Bỏ trống trường bắt buộc bị chặn; email sai định dạng; điện thoại `0987 654 321`/`+84 987 654 321` hợp lệ, `abc`/`12345`/`+84987` bị chặn bởi `pattern="(\+84|0)[0-9\s]{8,14}"`; form có `aria-labelledby`/`aria-describedby`, ô bắt buộc có `aria-required`; vùng `role="status" aria-live="polite"`; nút Nhập lại xóa sạch; 2 cột → 1 cột dưới 640px |
+| `ex11` | Đủ 6 `figure/figcaption`, ảnh đúng tên `1-vinh-ha-long.jpg` … `6-phong-nha.jpg`, có `alt`, `loading="lazy"`, `decoding="async"`, cao 170px; `<figcaption>` màu `#94a3b8`; hover nhấc thẻ; footer nguồn ảnh; lưới 3 → 2 cột (<800px) → 1 cột (<540px) |
 | `ex12` | Mặc định 24/12/2026 → Thứ Năm; `29/02/2024` hợp lệ; `29/02/2025`, `31/02/2026`, `31/04/2026` báo lỗi nội tuyến; tháng `13` báo “Tháng phải là số nguyên từ 1 đến 12.”; năm `1899`/`2101` báo ngoài miền 1900–2100; bỏ trống báo nhập thiếu; lỗi tự xóa khi sửa; submit không tải lại trang |
 | `ex13` | 8 ảnh GIF hiển thị đúng `hh:mm:ss`; giây tăng mỗi giây; dấu hai chấm ẩn ở giây lẻ (class `colon is-hidden`); lời chào đúng khung giờ; responsive <420px |
 | `ex14` | Sinh đủ 6 thẻ `article.wonder-card`; tiêu đề là `h2` (không còn `h3`); ảnh có `alt`, `width`/`height`; lưới 3 → 2 → 1 cột; hover nâng thẻ |
