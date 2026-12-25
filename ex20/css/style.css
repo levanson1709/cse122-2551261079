@@ -36,6 +36,18 @@ main {
     max-width: 700px;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .filter-defs {
     position: absolute;
     width: 0;
@@ -44,7 +56,7 @@ main {
     pointer-events: none;
 }
 
-.khung-anh {
+.image-stage {
     max-width: 520px;
     margin: 0 auto;
     padding: 22px 24px 18px;
@@ -62,8 +74,8 @@ main {
     height: auto;
     margin: 0 auto;
     border-radius: 8px;
-    transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
-    will-change: filter, transform, opacity;
+    transition: filter 0.35s ease, transform 0.35s ease;
+    will-change: filter, transform;
 }
 
 .tagline {
@@ -82,13 +94,15 @@ main {
     -webkit-text-fill-color: transparent;
 }
 
-.thanh-nut {
+.control-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
     max-width: 560px;
     margin: 16px auto 0;
+    padding: 0;
+    border: 0;
 }
 
 .effect-radio {
@@ -132,57 +146,57 @@ main {
     outline-offset: 2px;
 }
 
-.phong-thi-nghiem:has(#hieu-ung-gray:checked) .stage-image {
+.effect-lab:has(#effect-gray:checked) .stage-image {
     filter: grayscale(1);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-xray:checked) .stage-image {
+.effect-lab:has(#effect-xray:checked) .stage-image {
     filter: invert(1) grayscale(1);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-invert:checked) .stage-image {
+.effect-lab:has(#effect-invert:checked) .stage-image {
     filter: invert(1);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-fliph:checked) .stage-image {
+.effect-lab:has(#effect-fliph:checked) .stage-image {
     transform: scaleX(-1);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-flipv:checked) .stage-image {
+.effect-lab:has(#effect-flipv:checked) .stage-image {
     transform: scaleY(-1);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-glow:checked) .stage-image {
+.effect-lab:has(#effect-glow:checked) .stage-image {
     filter: drop-shadow(0 0 14px var(--gold-shadow));
 }
 
-.phong-thi-nghiem:has(#hieu-ung-shadow:checked) .stage-image {
+.effect-lab:has(#effect-shadow:checked) .stage-image {
     filter: drop-shadow(4px 8px 6px rgba(0, 0, 0, 0.6));
 }
 
-.phong-thi-nghiem:has(#hieu-ung-bold-shadow:checked) .stage-image {
+.effect-lab:has(#effect-bold-shadow:checked) .stage-image {
     filter: drop-shadow(8px 12px 3px rgba(0, 0, 0, 0.85));
 }
 
-.phong-thi-nghiem:has(#hieu-ung-dropshadow:checked) .stage-image {
+.effect-lab:has(#effect-dropshadow:checked) .stage-image {
     filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.75));
 }
 
-.phong-thi-nghiem:has(#hieu-ung-blur:checked) .stage-image {
+.effect-lab:has(#effect-blur:checked) .stage-image {
     filter: blur(3px);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-wave:checked) .stage-image {
+.effect-lab:has(#effect-wave:checked) .stage-image {
     filter: url(#song);
     transform: skewX(6deg);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-mask:checked) .stage-image {
+.effect-lab:has(#effect-mask:checked) .stage-image {
     filter: contrast(1.8) brightness(0.85);
 }
 
-.phong-thi-nghiem:has(#hieu-ung-alpha:checked) .stage-image {
-    opacity: 0.4;
+.effect-lab:has(#effect-alpha:checked) .stage-image {
+    filter: opacity(0.4);
 }
 
 @media (max-width: 600px) {
@@ -190,7 +204,7 @@ main {
         padding: 20px 12px;
     }
 
-    .khung-anh {
+    .image-stage {
         padding: 16px 14px 14px;
     }
 
@@ -198,7 +212,7 @@ main {
         font-size: 22px;
     }
 
-    .thanh-nut {
+    .control-bar {
         gap: 6px;
         margin-top: 12px;
     }
@@ -211,13 +225,10 @@ main {
 
 @media (prefers-color-scheme: dark) {
     :root {
+        color-scheme: dark;
         --page-bg: #0b0f12;
         --page-glow: #151d22;
         --control-bg: #2a3036;
         --control-bg-hover: #39424a;
-    }
-
-    :root {
-        color-scheme: dark;
     }
 }

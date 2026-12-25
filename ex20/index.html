@@ -8,61 +8,65 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="phong-thi-nghiem">
+    <main class="effect-lab">
+        <h1 class="sr-only">Phòng thí nghiệm hiệu ứng ảnh</h1>
+
         <svg class="filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
                 <filter id="song" x="-20%" y="-20%" width="140%" height="140%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="nhieu"/>
-                    <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
                 </filter>
             </defs>
         </svg>
 
-        <section class="khung-anh" aria-label="Khung trưng bày ảnh">
-            <img class="stage-image" src="images/hoahong.gif" alt="Hoa hồng" width="480" height="280">
+        <section class="image-stage" aria-label="Khung trưng bày ảnh">
+            <img class="stage-image" src="images/hoahong.gif" alt="Hoa hồng" width="480" height="280" decoding="async">
             <p class="tagline">Special For You</p>
         </section>
 
-        <section class="thanh-nut" aria-label="Chọn hiệu ứng ảnh">
-            <input type="radio" name="hieu-ung" id="hieu-ung-gray" class="effect-radio" value="gray" checked>
-            <label for="hieu-ung-gray" class="effect-btn">Gray</label>
+        <fieldset class="control-bar">
+            <legend class="sr-only">Chọn hiệu ứng ảnh</legend>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-xray" class="effect-radio" value="xray">
-            <label for="hieu-ung-xray" class="effect-btn">Xray</label>
+            <input type="radio" name="effect" id="effect-gray" class="effect-radio" value="gray" checked>
+            <label for="effect-gray" class="effect-btn">Gray</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-invert" class="effect-radio" value="invert">
-            <label for="hieu-ung-invert" class="effect-btn">Invert</label>
+            <input type="radio" name="effect" id="effect-xray" class="effect-radio" value="xray">
+            <label for="effect-xray" class="effect-btn">Xray</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-fliph" class="effect-radio" value="fliph">
-            <label for="hieu-ung-fliph" class="effect-btn">FlipH</label>
+            <input type="radio" name="effect" id="effect-invert" class="effect-radio" value="invert">
+            <label for="effect-invert" class="effect-btn">Invert</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-flipv" class="effect-radio" value="flipv">
-            <label for="hieu-ung-flipv" class="effect-btn">FlipV</label>
+            <input type="radio" name="effect" id="effect-fliph" class="effect-radio" value="fliph">
+            <label for="effect-fliph" class="effect-btn">FlipH</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-glow" class="effect-radio" value="glow">
-            <label for="hieu-ung-glow" class="effect-btn">Glow</label>
+            <input type="radio" name="effect" id="effect-flipv" class="effect-radio" value="flipv">
+            <label for="effect-flipv" class="effect-btn">FlipV</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-shadow" class="effect-radio" value="shadow">
-            <label for="hieu-ung-shadow" class="effect-btn">Shadow</label>
+            <input type="radio" name="effect" id="effect-glow" class="effect-radio" value="glow">
+            <label for="effect-glow" class="effect-btn">Glow</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-bold-shadow" class="effect-radio" value="bold-shadow">
-            <label for="hieu-ung-bold-shadow" class="effect-btn">Bold Shadow</label>
+            <input type="radio" name="effect" id="effect-shadow" class="effect-radio" value="shadow">
+            <label for="effect-shadow" class="effect-btn">Shadow</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-dropshadow" class="effect-radio" value="dropshadow">
-            <label for="hieu-ung-dropshadow" class="effect-btn">DropShadow</label>
+            <input type="radio" name="effect" id="effect-bold-shadow" class="effect-radio" value="bold-shadow">
+            <label for="effect-bold-shadow" class="effect-btn">Bold Shadow</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-blur" class="effect-radio" value="blur">
-            <label for="hieu-ung-blur" class="effect-btn">Blur</label>
+            <input type="radio" name="effect" id="effect-dropshadow" class="effect-radio" value="dropshadow">
+            <label for="effect-dropshadow" class="effect-btn">DropShadow</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-wave" class="effect-radio" value="wave">
-            <label for="hieu-ung-wave" class="effect-btn">Wave</label>
+            <input type="radio" name="effect" id="effect-blur" class="effect-radio" value="blur">
+            <label for="effect-blur" class="effect-btn">Blur</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-mask" class="effect-radio" value="mask">
-            <label for="hieu-ung-mask" class="effect-btn">Mask</label>
+            <input type="radio" name="effect" id="effect-wave" class="effect-radio" value="wave">
+            <label for="effect-wave" class="effect-btn">Wave</label>
 
-            <input type="radio" name="hieu-ung" id="hieu-ung-alpha" class="effect-radio" value="alpha">
-            <label for="hieu-ung-alpha" class="effect-btn">Alpha</label>
-        </section>
+            <input type="radio" name="effect" id="effect-mask" class="effect-radio" value="mask">
+            <label for="effect-mask" class="effect-btn">Mask</label>
+
+            <input type="radio" name="effect" id="effect-alpha" class="effect-radio" value="alpha">
+            <label for="effect-alpha" class="effect-btn">Alpha</label>
+        </fieldset>
     </main>
 </body>
 </html>
