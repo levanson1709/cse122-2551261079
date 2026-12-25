@@ -9,31 +9,31 @@
 </head>
 <body>
     <main>
-        <form class="the-dk" novalidate>
-            <h1>Đăng ký tài khoản</h1>
-            <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+        <form class="the-dk" novalidate aria-labelledby="tieu-de-dang-ky" aria-describedby="mo-ta-dang-ky">
+            <h1 id="tieu-de-dang-ky">Đăng ký tài khoản</h1>
+            <p class="mo-ta" id="mo-ta-dang-ky">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
 
             <div class="field">
                 <label for="ho-ten">Họ và tên</label>
-                <input type="text" id="ho-ten" name="ho-ten" autocomplete="name" aria-describedby="thong-bao-ho-ten" required>
+                <input type="text" id="ho-ten" name="ho-ten" autocomplete="name" aria-describedby="thong-bao-ho-ten" aria-required="true" required>
                 <div class="tb" id="thong-bao-ho-ten" role="status" aria-live="polite"></div>
             </div>
 
             <div class="field">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="thong-bao-email" required>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="thong-bao-email" aria-required="true" required>
                 <div class="tb" id="thong-bao-email" role="status" aria-live="polite"></div>
             </div>
 
             <div class="field">
                 <label for="mat-khau">Mật khẩu</label>
-                <input type="password" id="mat-khau" name="mat-khau" autocomplete="new-password" aria-describedby="thong-bao-mat-khau" required>
+                <input type="password" id="mat-khau" name="mat-khau" autocomplete="new-password" aria-describedby="thong-bao-mat-khau" aria-required="true" required>
                 <div class="tb" id="thong-bao-mat-khau" role="status" aria-live="polite"></div>
             </div>
 
             <div class="field">
                 <label for="xac-nhan-mat-khau">Xác nhận mật khẩu</label>
-                <input type="password" id="xac-nhan-mat-khau" name="xac-nhan-mat-khau" autocomplete="new-password" aria-describedby="thong-bao-xac-nhan-mat-khau" required>
+                <input type="password" id="xac-nhan-mat-khau" name="xac-nhan-mat-khau" autocomplete="new-password" aria-describedby="thong-bao-xac-nhan-mat-khau" aria-required="true" required>
                 <div class="tb" id="thong-bao-xac-nhan-mat-khau" role="status" aria-live="polite"></div>
             </div>
 
