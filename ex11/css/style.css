@@ -3,7 +3,6 @@
     --surface: #1E293B;
     --text: #E2E8F0;
     --muted: #94A3B8;
-    --caption: #CBD5E1;
     --radius: 10px;
     --gap: 18px;
 }
@@ -57,6 +56,12 @@ figure {
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+figure:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
 }
 
 figure img {
@@ -68,8 +73,29 @@ figure img {
 
 figcaption {
     padding: 10px 14px;
-    color: var(--caption);
+    color: var(--muted);
     font-size: 13px;
+}
+
+.page-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.page-footer p {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    figure {
+        transition: none;
+    }
+
+    figure:hover {
+        transform: none;
+    }
 }
 
 @media (max-width: 800px) {
@@ -99,7 +125,6 @@ figcaption {
         --surface: #1E293B;
         --text: #F1F5F9;
         --muted: #94A3B8;
-        --caption: #CBD5E1;
     }
 
     figure {
