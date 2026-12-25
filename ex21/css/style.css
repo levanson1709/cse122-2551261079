@@ -1,0 +1,72 @@
+:root {
+    --red-primary: #C62828;
+    --red-dark: #8E0000;
+    --yellow-box: #FFE082;
+    --yellow-border: #F5C451;
+    --surface: #FFFFFF;
+    --page-bg: #F3F4F6;
+    --text: #1F2937;
+    --muted: #4B5563;
+    --border: #E5E7EB;
+    --nav-divider: rgba(255, 255, 255, 0.22);
+    --nav-hover: rgba(255, 255, 255, 0.14);
+    --focus-ring: #FFE082;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr 160px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "banner banner banner"
+        "menu main qc";
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.banner {
+    grid-area: banner;
+}
+
+.sidebar-nav {
+    grid-area: menu;
+}
+
+.main-content {
+    grid-area: main;
+}
+
+.ad-sidebar {
+    grid-area: qc;
+}
