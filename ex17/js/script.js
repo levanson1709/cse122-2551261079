@@ -106,6 +106,12 @@ cacTruong.forEach((truong) => {
             kiemTraTruong(cacTruong[3]);
         }
     });
+
+    truong.oNhap.addEventListener('blur', () => {
+        if (truong.oNhap.value !== '') {
+            kiemTraTruong(truong);
+        }
+    });
 });
 
 formDangKy.addEventListener('submit', (suKien) => {
