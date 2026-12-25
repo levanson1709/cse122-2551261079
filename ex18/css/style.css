@@ -56,25 +56,25 @@ main {
     font-weight: 400;
 }
 
-.cot-bai {
+.article-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 24px;
     align-items: start;
 }
 
-.cot-bai p {
+.article-layout p {
     margin: 0 0 14px;
     font-size: 16px;
     line-height: 1.75;
     text-align: justify;
 }
 
-.cot-bai p:last-child {
+.article-layout p:last-child {
     margin-bottom: 0;
 }
 
-.cot-bai p:first-of-type::first-letter {
+.article-layout p:first-of-type::first-letter {
     float: left;
     padding: 4px 6px 0 0;
     font-family: var(--font-serif);
@@ -92,7 +92,7 @@ main {
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
 }
 
-.hop-phu {
+.specialty-box {
     margin-top: 20px;
     padding: 16px 20px;
     background: var(--green-bg);
@@ -100,7 +100,7 @@ main {
     border-radius: 8px;
 }
 
-.hop-phu h2 {
+.specialty-box h2 {
     margin: 0 0 10px;
     font-family: var(--font-serif);
     font-size: 1.05rem;
@@ -109,7 +109,7 @@ main {
     color: var(--green);
 }
 
-.hop-phu ul {
+.specialty-box ul {
     margin: 0;
     padding-left: 22px;
     columns: 2;
@@ -118,7 +118,7 @@ main {
     line-height: 1.9;
 }
 
-.hop-phu li {
+.specialty-box li {
     break-inside: avoid;
     padding-left: 2px;
 }
@@ -136,12 +136,12 @@ main {
         font-size: 24px;
     }
 
-    .cot-bai {
+    .article-layout {
         grid-template-columns: 1fr;
         gap: 18px;
     }
 
-    .cot-bai p:first-of-type::first-letter {
+    .article-layout p:first-of-type::first-letter {
         font-size: 2.6rem;
     }
 
@@ -159,17 +159,18 @@ main {
         font-size: 22px;
     }
 
-    .hop-phu {
+    .specialty-box {
         padding: 14px 16px;
     }
 
-    .hop-phu ul {
+    .specialty-box ul {
         columns: 1;
     }
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
+        color-scheme: dark;
         --accent: #fb923c;
         --page-bg: #161310;
         --page-glow: #29211a;
@@ -179,10 +180,6 @@ main {
         --green: #66bb6a;
         --green-bg: #14261a;
         --shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
-    }
-
-    :root {
-        color-scheme: dark;
     }
 
     .article-image {
