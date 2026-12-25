@@ -6,14 +6,14 @@ Repository chứa các bài tập HTML5/CSS3/JavaScript của học phần **CSE
 
 | Thư mục | Nội dung chính | Kỹ thuật nổi bật |
 | --- | --- | --- |
-| `ex01` | Bài thơ “Bốn mùa” | Flexbox căn giữa, màu chữ, `hr` tùy biến |
-| `ex02` | Giới thiệu tour Trung Hoa | `float` ảnh, gradient, bóng đổ |
-| `ex03` | Bài viết Vịnh Hạ Long | Drop cap `::first-letter`, `.sapo` |
-| `ex04` | Đà Nẵng – thành phố đáng sống | Drop cap, ảnh `object-fit: cover` |
-| `ex05` | Công ty Hoa tươi Nhân Ái | Grid 2 cột, kiểu danh sách vuông/tròn |
-| `ex06` | Bảng món ngon Hà Nội | Grid ảnh + bảng, dòng kẻ xen kẽ |
-| `ex07` | Khuyến mãi dầu gội Double Rich | Danh sách lồng nhau, bullet `::before` |
-| `ex08` | Trang tin “Ai? Cái gì? Ở đâu?” | Sidebar + main, anchor nội trang |
+| `ex01` | Bài thơ “Bốn mùa” | Flexbox căn giữa, màu chữ, `hr` tùy biến, dark mode |
+| `ex02` | Giới thiệu tour Trung Hoa | Ảnh Vạn Lý Trường Thành lưu cục bộ, `float` ảnh, gradient, bóng đổ, dark mode |
+| `ex03` | Bài viết Vịnh Hạ Long | Ảnh lưu cục bộ, drop cap `::first-letter`, `.sapo`, dark mode |
+| `ex04` | Đà Nẵng – thành phố đáng sống | Drop cap, ảnh `object-fit: cover`, dark mode |
+| `ex05` | Công ty Hoa tươi Nhân Ái | Grid 2 cột, kiểu danh sách vuông/tròn, dark mode |
+| `ex06` | Bảng món ngon Hà Nội | Grid ảnh + bảng, dòng kẻ xen kẽ, dark mode |
+| `ex07` | Khuyến mãi dầu gội Double Rich | Danh sách lồng nhau, bullet `::before`, dark mode |
+| `ex08` | Trang tin “Ai? Cái gì? Ở đâu?” | Sidebar + main, anchor nội trang, dark mode |
 | `ex09` | CV online 2 cột | Grid `280px 1fr`, avatar chữ tròn, chip kỹ năng, dark mode |
 | `ex10` | Biểu mẫu liên hệ khách hàng | Form HTML5, label liên kết, lưới 2 cột, responsive, dark mode |
 | `ex11` | Thư viện ảnh danh thắng Việt Nam | `figure`/`figcaption`, lưới 3 cột, ảnh đồng cao 170px, `loading="lazy"`, hover nhấc thẻ, footer nguồn ảnh, dark mode |
@@ -28,7 +28,7 @@ Repository chứa các bài tập HTML5/CSS3/JavaScript của học phần **CSE
 | `ex20` | Phòng thí nghiệm hiệu ứng ảnh | Radio ẩn + `:has()`, 13 hiệu ứng `filter`/`transform`, SVG `feTurbulence` + `feDisplacementMap`, GIF động, dark mode |
 | `ex25` | Demo navbar Bootstrap 5 | Bootstrap CDN, SVG icon |
 
-Các bài từ `ex09` trở đi đều có `readme.md` riêng gồm các mục Description, Installation, Usage, Testing, Screenshots, Author kèm ảnh chụp trong `images/preview.png`; dùng CSS variables, `@media` responsive và `@media (prefers-color-scheme: dark)` cho dark mode. Từ `ex10` đến `ex15`, toàn bộ tên class CSS dùng tiếng Anh, trang có `<meta name="description">`, script (nếu có) nạp bằng `defer`; riêng `ex12` có nhãn hiển thị trực quan, khối `section` ngữ nghĩa, vùng thông báo lỗi nội tuyến và kiểm tra chặt Ngày/Tháng/Năm. Các bài `ex16`–`ex20` dùng đúng tên class tiếng Việt theo yêu cầu của đề (`ex16`: `.ung-dung`, `.thanh-nhap`, `.o-kiem`, `.ten-viec`, `.nut-xoa`, `.chan-trang`, `li.done`; `ex17`: `.the-dk`, `.tb`, `.loi`, `.ok`; `ex18`: `.post`, `.cot-bai`, `.left-column`, `.article-image`, `.hop-phu`; `ex19`: `.bai-viet`, `.hero-image`, `.right-column`, `.noi-dung`, `.nhan-do`; `ex20`: `.phong-thi-nghiem`, `.khung-anh`, `.stage-image`, `.tagline`, `.thanh-nut`, `.effect-radio`, `.effect-btn`) nhưng tên thư mục/tệp vẫn đặt bằng tiếng Anh; `ex18`–`ex20` không dùng JavaScript.
+Tất cả các bài `ex01`–`ex20` đều có `readme.md` riêng gồm các mục Description, Installation, Usage, Testing, Screenshots, Author kèm ảnh chụp trong `images/preview.png`; dùng CSS variables, `@media` responsive và `@media (prefers-color-scheme: dark)` cho dark mode, đồng thời có `<meta name="description">`, tiêu đề trang mô tả đúng nội dung và ảnh có `alt`. Các bài `ex01`–`ex08` giữ tên class tiếng Việt theo đề gốc (`.continer`, `.banner`, `.baiviet`, `.bocuc`, `.khung`…), ảnh đều lưu cục bộ trong `images/`. Từ `ex10` đến `ex15`, toàn bộ tên class CSS dùng tiếng Anh, script (nếu có) nạp bằng `defer`; riêng `ex12` có nhãn hiển thị trực quan, khối `section` ngữ nghĩa, vùng thông báo lỗi nội tuyến và kiểm tra chặt Ngày/Tháng/Năm. Các bài `ex16`–`ex20` dùng đúng tên class tiếng Việt theo yêu cầu của đề (`ex16`: `.ung-dung`, `.thanh-nhap`, `.o-kiem`, `.ten-viec`, `.nut-xoa`, `.chan-trang`, `li.done`; `ex17`: `.the-dk`, `.tb`, `.loi`, `.ok`; `ex18`: `.post`, `.cot-bai`, `.left-column`, `.article-image`, `.hop-phu`; `ex19`: `.bai-viet`, `.hero-image`, `.right-column`, `.noi-dung`, `.nhan-do`; `ex20`: `.phong-thi-nghiem`, `.khung-anh`, `.stage-image`, `.tagline`, `.thanh-nut`, `.effect-radio`, `.effect-btn`) nhưng tên thư mục/tệp vẫn đặt bằng tiếng Anh; `ex18`–`ex20` không dùng JavaScript.
 
 ## Installation
 
@@ -62,10 +62,18 @@ npm start
 # hoặc: npx serve .
 ```
 
-Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`, `http://localhost:3000/ex16/`, `http://localhost:3000/ex17/`, `http://localhost:3000/ex18/`, `http://localhost:3000/ex19/`, `http://localhost:3000/ex20/`.
+Sau đó truy cập `http://localhost:3000/ex01/`, `http://localhost:3000/ex02/`, `http://localhost:3000/ex03/`, `http://localhost:3000/ex04/`, `http://localhost:3000/ex05/`, `http://localhost:3000/ex06/`, `http://localhost:3000/ex07/`, `http://localhost:3000/ex08/`, `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`, `http://localhost:3000/ex16/`, `http://localhost:3000/ex17/`, `http://localhost:3000/ex18/`, `http://localhost:3000/ex19/`, `http://localhost:3000/ex20/`.
 
 Ảnh xem trước:
 
+- [ex01 – Bài thơ Bốn mùa](ex01/images/preview.png)
+- [ex02 – Tour du lịch Trung Hoa](ex02/images/preview.png)
+- [ex03 – Bài viết Vịnh Hạ Long](ex03/images/preview.png)
+- [ex04 – Đà Nẵng thành phố đáng sống](ex04/images/preview.png)
+- [ex05 – Công ty Hoa tươi Nhân Ái](ex05/images/preview.png)
+- [ex06 – Các món ngon Hà Nội](ex06/images/preview.png)
+- [ex07 – Khuyến mãi dầu gội Double Rich](ex07/images/preview.png)
+- [ex08 – Trang tin Ai? Cái gì? Ở đâu?](ex08/images/preview.png)
 - [ex09 – CV online](ex09/images/preview.png)
 - [ex10 – Biểu mẫu liên hệ](ex10/images/preview.png)
 - [ex11 – Thư viện ảnh danh thắng](ex11/images/preview.png)
@@ -85,6 +93,14 @@ Mỗi bài có mục **Testing** chi tiết trong `exNN/readme.md`. Một số t
 
 | Bài | Kiểm thử tiêu biểu |
 | --- | --- |
+| `ex01` | Khung thơ nền vàng nhạt căn giữa; tiêu đề đỏ trên dải hồng; khổ 1/3 xanh, khổ 2 đỏ; dưới 600px co theo màn hình; dark mode hoạt động |
+| `ex02` | Ảnh Vạn Lý Trường Thành tải từ `images/bac-kinh.jpg` (không cần mạng); ảnh float phải; dưới 640px ảnh bỏ float, rộng 100% |
+| `ex03` | Thẻ bài viết căn giữa 2 chiều; sapo nền xanh; drop cap chữ V, H; ảnh tải từ `images/vinh-ha-long.jpg`; dưới 720px ảnh căn giữa phía trên |
+| `ex04` | Tiêu đề xanh căn giữa; drop cap chữ Đ, M màu đỏ; chú thích ảnh nền xanh căn phải; dưới 720px nội dung co theo màn hình |
+| `ex05` | Grid 2 cột ảnh + nội dung; bullet vuông/tròn; dòng © Copyright; dưới 600px còn 1 cột |
+| `ex06` | Bảng đủ 8 món, hàng đầu nền cam, dòng chẵn nền kem; dưới 640px ảnh và bảng xếp 1 cột |
+| `ex07` | Hai cột cách nhau bằng đường kẻ dọc; bullet `□` bằng `::before`; ảnh float phải; chính tả “phiếu trúng thưởng”; dưới 640px còn 1 cột |
+| `ex08` | 5 liên kết chuyên mục cuộn tới đúng `id` (có cả `#dulich`); ảnh 140px bo góc; dưới 720px chuyên mục dàn ngang phía trên |
 | `ex09` | Bố cục 2 cột → 1 cột dưới 720px; 5 chip kỹ năng; focus/hover liên kết; dark mode |
 | `ex10` | Bỏ trống trường bắt buộc bị chặn; email sai định dạng; điện thoại `0987 654 321`/`+84 987 654 321` hợp lệ, `abc`/`12345`/`+84987` bị chặn bởi `pattern="(\+84|0)[0-9\s]{8,14}"`; form có `aria-labelledby`/`aria-describedby`, ô bắt buộc có `aria-required`; vùng `role="status" aria-live="polite"`; nút Nhập lại xóa sạch; 2 cột → 1 cột dưới 640px |
 | `ex11` | Đủ 6 `figure/figcaption`, ảnh đúng tên `1-vinh-ha-long.jpg` … `6-phong-nha.jpg`, có `alt`, `loading="lazy"`, `decoding="async"`, cao 170px; `<figcaption>` màu `#94a3b8`; hover nhấc thẻ; footer nguồn ảnh; lưới 3 → 2 cột (<800px) → 1 cột (<540px) |
@@ -97,7 +113,7 @@ Mỗi bài có mục **Testing** chi tiết trong `exNN/readme.md`. Một số t
 | `ex18` | Bố cục 2 cột (2fr/1fr), drop cap chữ M màu `#E65100`, hộp phụ viền `#2E7D32` chia 2 cột 4/3; dưới 640px còn 1 cột; dưới 420px danh sách còn 1 cột |
 | `ex19` | Ảnh 300px bên trái, tiêu đề vàng `#C9A227` có bóng chữ, khung viền nét đứt `#E07B00`, “Phan Thiết”/“Hòn Rơm” đỏ đậm; dưới 760px còn 1 cột; dưới 420px tiêu đề 21px |
 | `ex20` | Mặc định chọn Gray; đủ 13 hiệu ứng đổi `filter`/`transform`/`opacity` qua `:has()`; Wave dùng SVG filter `#song`; mỗi lúc chỉ 1 radio được chọn; GIF động tự chạy; điều khiển được bằng bàn phím |
-| Toàn repo | Không còn class tiếng Việt ở `ex10`–`ex15` (`ex16`–`ex20` dùng tên class tiếng Việt theo đúng yêu cầu của đề); script có `defer`; có `<meta name="description">`; bật dark mode hệ điều hành không làm mất màu đặc trưng của đề bài |
+| Toàn repo | Không còn class tiếng Việt ở `ex10`–`ex15` (`ex01`–`ex08` giữ tên class tiếng Việt theo đề gốc, `ex16`–`ex20` dùng tên class tiếng Việt theo đúng yêu cầu của đề); mọi bài có `<meta name="description">`, ảnh có `alt`, không còn URL ảnh ngoài, không còn `href="#"`; script có `defer`; bật dark mode hệ điều hành không làm mất màu đặc trưng của đề bài |
 
 ## Author
 
