@@ -158,6 +158,16 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
+.form-status {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form-status:empty {
+    display: none;
+}
+
 @media (max-width: 640px) {
     body {
         align-items: flex-start;

@@ -11,26 +11,26 @@
     <main>
         <article class="contact-card">
             <header class="form-header">
-                <h1>Liên hệ với chúng tôi</h1>
-                <p>Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+                <h1 id="tieu-de-lien-he">Liên hệ với chúng tôi</h1>
+                <p id="mo-ta-lien-he">Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
             </header>
 
-            <form action="#" method="post">
+            <form action="#" method="post" aria-labelledby="tieu-de-lien-he" aria-describedby="mo-ta-lien-he">
                 <div class="form-row">
                     <div class="form-field">
                         <label for="ho-ten">Họ và tên</label>
-                        <input type="text" id="ho-ten" name="ho-ten" placeholder="Nguyễn Văn An" autocomplete="name" required>
+                        <input type="text" id="ho-ten" name="ho-ten" placeholder="Nguyễn Văn An" autocomplete="name" aria-required="true" required>
                     </div>
                     <div class="form-field">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" required>
+                        <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" aria-required="true" required>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-field">
                         <label for="dien-thoai">Số điện thoại</label>
-                        <input type="tel" id="dien-thoai" name="dien-thoai" placeholder="0987 654 321" autocomplete="tel" pattern="[0-9+\s]{9,15}">
+                        <input type="tel" id="dien-thoai" name="dien-thoai" placeholder="0987 654 321" autocomplete="tel" pattern="(\+84|0)[0-9\s]{8,14}" title="Số điện thoại bắt đầu bằng 0 hoặc +84, gồm 10 đến 15 chữ số, có thể cách nhau bằng khoảng trắng.">
                     </div>
                     <div class="form-field">
                         <label for="chu-de">Chủ đề</label>
@@ -44,7 +44,7 @@
 
                 <div class="form-field">
                     <label for="noi-dung">Nội dung</label>
-                    <textarea id="noi-dung" name="noi-dung" rows="4" placeholder="Nhập nội dung cần liên hệ..." required></textarea>
+                    <textarea id="noi-dung" name="noi-dung" rows="4" placeholder="Nhập nội dung cần liên hệ..." aria-required="true" required></textarea>
                 </div>
 
                 <label class="consent-row" for="dong-y">
@@ -56,6 +56,8 @@
                     <button type="submit" class="btn-submit">Gửi liên hệ</button>
                     <button type="reset" class="btn-reset">Nhập lại</button>
                 </div>
+
+                <p class="form-status" role="status" aria-live="polite"></p>
             </form>
         </article>
     </main>
