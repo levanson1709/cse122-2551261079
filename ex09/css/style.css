@@ -113,7 +113,7 @@ body {
     margin-top: 24px;
 }
 
-.cot-phai h3 {
+.cot-phai h2 {
     margin: 0 0 12px;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--divider);
@@ -204,7 +204,7 @@ a:focus-visible {
         background-color: #1E293B;
     }
 
-    .cot-phai h3 {
+    .cot-phai h2 {
         color: #93C5FD;
     }
 
