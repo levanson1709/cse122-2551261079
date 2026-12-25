@@ -70,3 +70,148 @@ body {
 .ad-sidebar {
     grid-area: qc;
 }
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background-color: var(--red-primary);
+    background-image: linear-gradient(90deg, rgba(198, 40, 40, 0.88), rgba(142, 0, 0, 0.72)), url("../images/Nen_banner.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
+}
+
+.banner-logo {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.sidebar-nav {
+    background: linear-gradient(180deg, var(--red-primary) 0%, var(--red-dark) 100%);
+    padding: 8px 0;
+}
+
+.sidebar-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 12px 18px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--nav-divider);
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.sidebar-nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.16);
+    font-weight: 700;
+}
+
+.main-content {
+    padding: 24px 28px;
+    background-color: var(--surface);
+    min-width: 0;
+}
+
+.main-content h2 {
+    margin: 0 0 14px;
+    color: var(--red-primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.subnav-box {
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    background-color: var(--yellow-box);
+    border: 1px solid var(--yellow-border);
+    border-radius: 6px;
+}
+
+.subnav-box ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0 0 0 18px;
+}
+
+.subnav-box li {
+    color: #5D4037;
+    font-size: 14px;
+}
+
+.subnav-box a {
+    color: #3E2723;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.content-box {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+.prompt-label {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.sample-preview {
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.sample-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sample-subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.ad-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 10px;
+    border-left: 1px solid var(--border);
+    background-color: #FAFAFA;
+}
+
+.ad-sidebar img {
+    display: block;
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
