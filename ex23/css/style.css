@@ -1,0 +1,67 @@
+:root {
+    --page-bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --overlay-text: #FFFFFF;
+    --focus-ring: #2563EB;
+    --card-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    --card-shadow-hover: 0 16px 32px rgba(15, 23, 42, 0.22);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 36px 20px;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.gallery-shell {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.page-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.page-footer p {
+    margin: 0;
+}
