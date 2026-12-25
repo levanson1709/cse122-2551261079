@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cổng thông tin bài tập Lập trình Web bố cục 4 vùng xây dựng bằng CSS Grid Areas, hỗ trợ responsive 1 cột trên thiết bị di động.">
+    <title>Hệ thống bài tập Lập trình Web – Cổng thông tin 4 vùng</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="portal-grid">
+        <header class="banner">
+            <img class="banner-logo" src="images/LogoTT.gif" alt="Logo Trung Tâm Tin học" width="48" height="48" decoding="async">
+            <h1>Hệ thống bài tập Lập trình Web</h1>
+        </header>
+
+        <nav class="sidebar-nav" aria-label="Danh mục học phần">
+            <ul>
+                <li><a href="#html-basic" aria-current="page">Ngôn ngữ HTML</a></li>
+                <li><a href="../ex12/index.html">Ngôn ngữ JavaScript</a></li>
+                <li><a href="../ex16/index.html">Các đối tượng trong JavaScript</a></li>
+                <li><a href="../ex18/index.html">CSS và bố cục hiện đại</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content" id="html-basic">
+            <h2>Bài tập HTML cơ bản</h2>
+
+            <nav class="subnav-box" aria-label="Bài tập thực hành nhanh">
+                <ul>
+                    <li><a href="#exercise-sample">Đảo chuỗi</a></li>
+                    <li><a href="#exercise-target">Phân tích chuỗi</a></li>
+                    <li><a href="#exercise-notes">Tìm và thay thế</a></li>
+                </ul>
+            </nav>
+
+            <section class="content-box" id="exercise-sample" aria-labelledby="sample-heading">
+                <h3 class="sr-only" id="sample-heading">Nội dung bài tập mẫu</h3>
+                <p class="prompt-label">Thiết kế trang web có nội dung như sau:</p>
+                <div class="sample-preview" id="exercise-target">
+                    <p class="sample-title">Trung Tâm Tin học – ĐH KHTN</p>
+                    <p class="sample-subtitle" id="exercise-notes">Chào mừng các bạn đến với ngôn ngữ HTML</p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="ad-sidebar" aria-label="Thông tin khóa học nổi bật">
+            <img src="images/Qcao01.gif" alt="Quảng cáo khóa học thực hành HTML5 và CSS3" width="140" height="110" loading="lazy" decoding="async">
+            <img src="images/Qcao02.gif" alt="Quảng cáo khóa học JavaScript và Bootstrap 6" width="140" height="110" loading="lazy" decoding="async">
+        </aside>
+    </div>
+</body>
+</html>
