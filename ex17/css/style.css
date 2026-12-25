@@ -167,6 +167,18 @@ main {
     outline-offset: 2px;
 }
 
+.ket-qua {
+    margin: 14px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--success);
+}
+
+.ket-qua:empty {
+    display: none;
+}
+
 @media (max-width: 520px) {
     body {
         padding: 20px 14px;

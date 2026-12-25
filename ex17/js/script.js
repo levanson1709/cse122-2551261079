@@ -9,6 +9,7 @@ const tbHoTen = document.getElementById('thong-bao-ho-ten');
 const tbEmail = document.getElementById('thong-bao-email');
 const tbMatKhau = document.getElementById('thong-bao-mat-khau');
 const tbXacNhan = document.getElementById('thong-bao-xac-nhan-mat-khau');
+const oKetQua = document.getElementById('ket-qua-dang-ky');
 
 const MAU_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -98,6 +99,7 @@ function kiemTraTruong(truong) {
 
 cacTruong.forEach((truong) => {
     truong.oNhap.addEventListener('input', () => {
+        oKetQua.textContent = '';
         kiemTraTruong(truong);
 
         const dangSuaMatKhau = truong.oNhap === oMatKhau;
@@ -126,6 +128,10 @@ formDangKy.addEventListener('submit', (suKien) => {
     });
 
     if (oNhapLoiDauTien !== null) {
+        oKetQua.textContent = '';
         oNhapLoiDauTien.focus();
+        return;
     }
+
+    oKetQua.textContent = '✓ Đăng ký thành công!';
 });
