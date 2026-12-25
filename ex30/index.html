@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bảng điều khiển quản trị CSE.TLU Admin Dashboard học phần Lập trình Web xây dựng bằng Bootstrap 6.">
+    <title>CSE.TLU Admin – Bảng điều khiển học phần Web</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-1">
+    <div class="container-fluid px-0">
+        <div class="row g-0 min-vh-100">
+            <aside class="sidebar bg-inverse fg-white p-5" aria-label="Điều hướng quản trị">
+                <div class="h5 fw-bold border-bottom pb-3 mb-0">CSE.TLU Admin</div>
+                <nav aria-label="Danh mục quản trị">
+                    <ul class="nav flex-column gap-1 mt-5">
+                        <li class="nav-item">
+                            <a class="nav-link w-100 justify-content-start active bg-primary fg-white rounded" href="#overview" aria-current="page">Tổng quan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#students">Sinh viên</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#assignments">Bài tập</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#reports">Báo cáo</a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="col p-7" id="overview">
+                <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-7">
+                    <h1 class="h3 fw-bold mb-0">Bảng điều khiển học phần Web</h1>
+                    <button type="button" class="btn-solid theme-primary btn-sm">+ Thêm bài tập</button>
+                </header>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
