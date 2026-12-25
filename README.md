@@ -22,9 +22,13 @@ Repository chứa các bài tập HTML5/CSS3/JavaScript của học phần **CSE
 | `ex14` | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam | Kết xuất thẻ từ mảng đối tượng, CSS Grid 3 cột × 2 hàng |
 | `ex15` | Máy tính bỏ túi đơn giản | CSS Grid 4×5, parser biểu thức an toàn không dùng `eval` |
 | `ex16` | Ứng dụng quản lý việc cần làm (To-do List) | DOM động với `DocumentFragment`, ủy quyền sự kiện, trạng thái `.done`, đếm việc chưa hoàn thành, dark mode |
+| `ex17` | Biểu mẫu đăng ký tài khoản có kiểm tra dữ liệu | Kiểm tra phía trình duyệt theo thời gian thực, thông báo lỗi nội tuyến `✗`/`✓`, trạng thái `.loi`/`.ok`, dark mode |
+| `ex18` | Bài viết “Bông điên điển” | Bố cục 2 cột CSS Grid, drop cap `::first-letter`, hộp phụ chia cột `columns: 2`, dark mode |
+| `ex19` | Trang giới thiệu Mũi Né | Lưới ảnh 300px + nội dung, tiêu đề đổ bóng, khung viền nét đứt, từ nhấn mạnh, dark mode |
+| `ex20` | Phòng thí nghiệm hiệu ứng ảnh | Radio ẩn + `:has()`, 13 hiệu ứng `filter`/`transform`, SVG `feTurbulence` + `feDisplacementMap`, GIF động, dark mode |
 | `ex25` | Demo navbar Bootstrap 5 | Bootstrap CDN, SVG icon |
 
-Các bài từ `ex09` trở đi đều có `readme.md` riêng gồm các mục Description, Installation, Usage, Testing, Screenshots, Author kèm ảnh chụp trong `images/preview.png`; dùng CSS variables, `@media` responsive và `@media (prefers-color-scheme: dark)` cho dark mode. Từ `ex10` đến `ex15`, toàn bộ tên class CSS dùng tiếng Anh, trang có `<meta name="description">`, script (nếu có) nạp bằng `defer`; riêng `ex12` có nhãn hiển thị trực quan, khối `section` ngữ nghĩa, vùng thông báo lỗi nội tuyến và kiểm tra chặt Ngày/Tháng/Năm. Bài `ex16` dùng đúng tên class tiếng Việt theo yêu cầu của đề (`.ung-dung`, `.thanh-nhap`, `.o-kiem`, `.ten-viec`, `.nut-xoa`, `.chan-trang`, `li.done`) nhưng tên thư mục/tệp vẫn đặt bằng tiếng Anh.
+Các bài từ `ex09` trở đi đều có `readme.md` riêng gồm các mục Description, Installation, Usage, Testing, Screenshots, Author kèm ảnh chụp trong `images/preview.png`; dùng CSS variables, `@media` responsive và `@media (prefers-color-scheme: dark)` cho dark mode. Từ `ex10` đến `ex15`, toàn bộ tên class CSS dùng tiếng Anh, trang có `<meta name="description">`, script (nếu có) nạp bằng `defer`; riêng `ex12` có nhãn hiển thị trực quan, khối `section` ngữ nghĩa, vùng thông báo lỗi nội tuyến và kiểm tra chặt Ngày/Tháng/Năm. Các bài `ex16`–`ex20` dùng đúng tên class tiếng Việt theo yêu cầu của đề (`ex16`: `.ung-dung`, `.thanh-nhap`, `.o-kiem`, `.ten-viec`, `.nut-xoa`, `.chan-trang`, `li.done`; `ex17`: `.the-dk`, `.tb`, `.loi`, `.ok`; `ex18`: `.post`, `.cot-bai`, `.left-column`, `.article-image`, `.hop-phu`; `ex19`: `.bai-viet`, `.hero-image`, `.right-column`, `.noi-dung`, `.nhan-do`; `ex20`: `.phong-thi-nghiem`, `.khung-anh`, `.stage-image`, `.tagline`, `.thanh-nut`, `.effect-radio`, `.effect-btn`) nhưng tên thư mục/tệp vẫn đặt bằng tiếng Anh; `ex18`–`ex20` không dùng JavaScript.
 
 ## Installation
 
@@ -46,7 +50,7 @@ cse122-2551261079/
 ├── package.json     # metadata + script start/serve
 ├── .gitignore       # bỏ qua node_modules/, .env, dist/, .vscode/...
 ├── README.md
-└── ex01/ ... ex16/, ex25/
+└── ex01/ ... ex20/, ex25/
 ```
 
 ## Usage
@@ -58,7 +62,7 @@ npm start
 # hoặc: npx serve .
 ```
 
-Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`, `http://localhost:3000/ex16/`.
+Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`, `http://localhost:3000/ex11/`, `http://localhost:3000/ex12/`, `http://localhost:3000/ex13/`, `http://localhost:3000/ex14/`, `http://localhost:3000/ex15/`, `http://localhost:3000/ex16/`, `http://localhost:3000/ex17/`, `http://localhost:3000/ex18/`, `http://localhost:3000/ex19/`, `http://localhost:3000/ex20/`.
 
 Ảnh xem trước:
 
@@ -70,6 +74,10 @@ Sau đó truy cập `http://localhost:3000/ex09/`, `http://localhost:3000/ex10/`
 - [ex14 – 6 kỳ quan thiên nhiên Việt Nam](ex14/images/preview.png)
 - [ex15 – Máy tính bỏ túi](ex15/images/preview.png)
 - [ex16 – Danh sách việc cần làm](ex16/images/preview.png)
+- [ex17 – Biểu mẫu đăng ký có kiểm tra dữ liệu](ex17/images/preview.png)
+- [ex18 – Bài viết Bông điên điển](ex18/images/preview.png)
+- [ex19 – Trang giới thiệu Mũi Né](ex19/images/preview.png)
+- [ex20 – Phòng thí nghiệm hiệu ứng ảnh](ex20/images/preview.png)
 
 ## Testing
 
@@ -85,7 +93,11 @@ Mỗi bài có mục **Testing** chi tiết trong `exNN/readme.md`. Một số t
 | `ex14` | Sinh đủ 6 thẻ `article.wonder-card`; tiêu đề là `h2` (không còn `h3`); ảnh có `alt`, `width`/`height`; lưới 3 → 2 → 1 cột; hover nâng thẻ |
 | `ex15` | `12 + 8 × 3 = 36`; `(2 + 3) × 4 = 20`; `2 × (3 + 4) = 14`; `10 % 3 = 1`; `0.1 + 0.2 = 0.3`; `1 ÷ 0 = Lỗi`; `C`/`Esc` xóa sạch; `Backspace` xóa ký tự cuối; bàn phím vật lý hoạt động |
 | `ex16` | Khởi tạo 3 việc, việc đầu `.done`, chân trang "Còn 2 việc chưa hoàn thành"; thêm việc xóa trắng ô nhập; nhập toàn khoảng trắng bị bỏ qua; bấm dòng/ô kiểm đảo `.done`; nút Xoá xóa đúng việc; chân trang cập nhật theo số việc chưa xong |
-| Toàn repo | Không còn class tiếng Việt ở `ex10`–`ex15` (`ex16` dùng tên class tiếng Việt theo đúng yêu cầu của đề); script có `defer`; có `<meta name="description">`; bật dark mode hệ điều hành không làm mất màu đặc trưng của đề bài |
+| `ex17` | Submit rỗng báo lỗi cả 4 trường và focus Họ tên; email `an.nv@` báo “thiếu tên miền”, `an.nv` báo “thiếu ký tự @”, `an.nv@tlu.edu.vn` hợp lệ; mật khẩu `123` báo “ít nhất 6 ký tự”; xác nhận lệch báo không khớp; sửa mật khẩu tự kiểm lại xác nhận; submit hợp lệ không tải lại trang |
+| `ex18` | Bố cục 2 cột (2fr/1fr), drop cap chữ M màu `#E65100`, hộp phụ viền `#2E7D32` chia 2 cột 4/3; dưới 640px còn 1 cột; dưới 420px danh sách còn 1 cột |
+| `ex19` | Ảnh 300px bên trái, tiêu đề vàng `#C9A227` có bóng chữ, khung viền nét đứt `#E07B00`, “Phan Thiết”/“Hòn Rơm” đỏ đậm; dưới 760px còn 1 cột; dưới 420px tiêu đề 21px |
+| `ex20` | Mặc định chọn Gray; đủ 13 hiệu ứng đổi `filter`/`transform`/`opacity` qua `:has()`; Wave dùng SVG filter `#song`; mỗi lúc chỉ 1 radio được chọn; GIF động tự chạy; điều khiển được bằng bàn phím |
+| Toàn repo | Không còn class tiếng Việt ở `ex10`–`ex15` (`ex16`–`ex20` dùng tên class tiếng Việt theo đúng yêu cầu của đề); script có `defer`; có `<meta name="description">`; bật dark mode hệ điều hành không làm mất màu đặc trưng của đề bài |
 
 ## Author
 
