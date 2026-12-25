@@ -6,7 +6,7 @@ Trang ứng dụng quản lý việc cần làm bằng HTML, CSS và JavaScript 
 
 - Thẻ `<article class="ung-dung">` rộng 600px, nền `#FFFFFF`, bo góc 12px, `overflow: hidden`, đổ bóng `0 14px 34px rgba(0, 0, 0, 0.1)`, đặt giữa nền tím nhạt.
 - `<header>` nền tím `#6d28d9`, chữ trắng, padding `18px 24px`, gồm tiêu đề "Danh sách việc cần làm" và dòng mô tả "Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript."
-- Biểu mẫu `<form class="thanh-nhap">` gồm ô nhập `flex: 1` (placeholder "Hoàn thành bài tập Lập trình Web") và nút "Thêm" nền `#6d28d9`; bấm nút hoặc nhấn `Enter` đều thêm việc và xoá trắng ô nhập.
+- Biểu mẫu `<form class="thanh-nhap">` gồm `<label class="sr-only" for="ten-viec-moi">Tên công việc mới</label>` (nhãn ẩn dành cho trình đọc màn hình), ô nhập `flex: 1` (placeholder "Hoàn thành bài tập Lập trình Web") và nút "Thêm" nền `#6d28d9`; bấm nút hoặc nhấn `Enter` đều thêm việc và xoá trắng ô nhập.
 - Danh sách `<ul class="danh-sach">` gồm các `<li>` với 3 phần: ô vuông bo góc `.o-kiem` bên trái, tên việc `.ten-viec` ở giữa, nút `<button class="nut-xoa">Xoá</button>` bên phải (nền `#fde2e2`, chữ `#b91c1c`, bo góc 6px, padding `5px 12px`).
 - Mỗi dòng có viền dưới `1px dashed #ede9fe`; khi hoàn thành thêm class `.done`: `.o-kiem` tô kín màu `#6d28d9` kèm dấu tích trắng, `.ten-viec` gạch ngang và chuyển màu xám `#9ca3af`.
 - Dòng `.chan-trang` tự cập nhật số việc chưa hoàn thành theo mẫu "Còn X việc chưa hoàn thành".
@@ -67,7 +67,7 @@ Kiểm tra thêm giao diện và mã nguồn:
 - Thẻ `.ung-dung` rộng tối đa 600px, căn giữa; header tím `#6d28d9` chữ trắng; nút **Thêm** tím `#6d28d9`; nút **Xoá** nền `#fde2e2`, chữ `#b91c1c`; viền các dòng `1px dashed #ede9fe`.
 - Thu nhỏ cửa sổ dưới 520px: thẻ co theo chiều ngang, padding và khoảng cách giảm, không xuất hiện thanh cuộn ngang.
 - Bật chế độ tối của hệ điều hành/trình duyệt: nền trang, thẻ, ô nhập và chữ đổi sang tông tối, màu tím chủ đạo và trạng thái `.done` vẫn rõ.
-- Kiểm tra DOM: script có `defer`, có `<meta name="description">`, không có ảnh hay tài nguyên ngoài, không dùng `eval`/`innerHTML` để chèn tên việc (dùng `textContent`).
+- Kiểm tra DOM: script có `defer`, có `<meta name="description">`, ô nhập có `<label for="ten-viec-moi">` ẩn bằng `.sr-only`, không có ảnh hay tài nguyên ngoài, không dùng `eval`/`innerHTML` để chèn tên việc (dùng `textContent`).
 
 ## Screenshots
 
