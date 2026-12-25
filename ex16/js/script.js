@@ -4,35 +4,41 @@ const danhSachCongViec = [
     { ten: 'Quay video OBS nộp bài', hoanThanh: false }
 ];
 
-const formNhap = document.querySelector('.thanh-nhap');
+const formNhap = document.querySelector('.todo-form');
 const oNhap = formNhap.querySelector('input');
-const danhSach = document.querySelector('.danh-sach');
-const chanTrang = document.querySelector('.chan-trang');
+const danhSach = document.querySelector('.todo-list');
+const chanTrang = document.querySelector('.todo-footer');
 
 function taoMucCongViec(congViec, viTri) {
     const muc = document.createElement('li');
-    muc.dataset.viTri = viTri;
-    muc.tabIndex = 0;
+    muc.dataset.index = viTri;
 
     if (congViec.hoanThanh) {
         muc.classList.add('done');
     }
 
+    const nutChuyen = document.createElement('button');
+    nutChuyen.type = 'button';
+    nutChuyen.className = 'todo-toggle';
+    nutChuyen.setAttribute('aria-pressed', String(congViec.hoanThanh));
+
     const oKiem = document.createElement('span');
-    oKiem.className = 'o-kiem';
+    oKiem.className = 'todo-checkbox';
     oKiem.setAttribute('aria-hidden', 'true');
 
     const tenViec = document.createElement('span');
-    tenViec.className = 'ten-viec';
+    tenViec.className = 'todo-text';
     tenViec.textContent = congViec.ten;
+
+    nutChuyen.append(oKiem, tenViec);
 
     const nutXoa = document.createElement('button');
     nutXoa.type = 'button';
-    nutXoa.className = 'nut-xoa';
+    nutXoa.className = 'delete-btn';
     nutXoa.textContent = 'Xoá';
     nutXoa.setAttribute('aria-label', `Xoá việc: ${congViec.ten}`);
 
-    muc.append(oKiem, tenViec, nutXoa);
+    muc.append(nutChuyen, nutXoa);
     return muc;
 }
 
@@ -54,6 +60,7 @@ formNhap.addEventListener('submit', (suKien) => {
 
     const tenViec = oNhap.value.trim();
     if (tenViec === '') {
+        oNhap.focus();
         return;
     }
 
@@ -69,36 +76,21 @@ danhSach.addEventListener('click', (suKien) => {
         return;
     }
 
-    const viTri = Number(muc.dataset.viTri);
+    const viTri = Number(muc.dataset.index);
 
-    if (suKien.target.closest('.nut-xoa')) {
+    if (suKien.target.closest('.delete-btn')) {
         danhSachCongViec.splice(viTri, 1);
-    } else {
+        veDanhSach();
+        return;
+    }
+
+    if (suKien.target.closest('.todo-toggle')) {
         danhSachCongViec[viTri].hoanThanh = !danhSachCongViec[viTri].hoanThanh;
-    }
-
-    veDanhSach();
-});
-
-danhSach.addEventListener('keydown', (suKien) => {
-    if (suKien.key !== 'Enter' && suKien.key !== ' ') {
-        return;
-    }
-
-    const muc = suKien.target.closest('li');
-    if (!muc || suKien.target !== muc) {
-        return;
-    }
-
-    suKien.preventDefault();
-
-    const viTri = Number(muc.dataset.viTri);
-    danhSachCongViec[viTri].hoanThanh = !danhSachCongViec[viTri].hoanThanh;
-    veDanhSach();
-
-    const mucSauKhiVe = danhSach.querySelector(`li[data-vi-tri="${viTri}"]`);
-    if (mucSauKhiVe) {
-        mucSauKhiVe.focus();
+        veDanhSach();
+        const nutSauKhiVe = danhSach.querySelector(`li[data-index="${viTri}"] .todo-toggle`);
+        if (nutSauKhiVe) {
+            nutSauKhiVe.focus();
+        }
     }
 });
 

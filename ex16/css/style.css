@@ -47,41 +47,41 @@ body {
     line-height: 1.5;
 }
 
-.ung-dung {
+.todo-app {
     width: 100%;
     max-width: 600px;
     overflow: hidden;
     background-color: var(--surface);
     border-radius: 12px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 14px 34px var(--shadow);
 }
 
-.ung-dung > header {
+.todo-app > header {
     padding: 18px 24px;
     background-color: var(--primary);
     color: #FFFFFF;
 }
 
-.ung-dung > header h1 {
+.todo-app > header h1 {
     margin: 0 0 4px;
     font-size: 24px;
     font-weight: 700;
 }
 
-.ung-dung > header p {
+.todo-app > header p {
     margin: 0;
     color: rgba(255, 255, 255, 0.85);
     font-size: 14px;
 }
 
-.thanh-nhap {
+.todo-form {
     display: flex;
     gap: 10px;
     padding: 18px 24px;
     border-bottom: 1px solid var(--divider);
 }
 
-.thanh-nhap input {
+.todo-form input {
     flex: 1;
     min-width: 0;
     padding: 11px 14px;
@@ -93,17 +93,17 @@ body {
     font-size: 14px;
 }
 
-.thanh-nhap input::placeholder {
+.todo-form input::placeholder {
     color: var(--placeholder);
 }
 
-.thanh-nhap input:focus {
-    outline: none;
+.todo-form input:focus {
+    outline: 2px solid transparent;
     border-color: var(--primary);
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-.thanh-nhap button {
+.todo-form button {
     padding: 11px 22px;
     border: none;
     border-radius: 8px;
@@ -117,45 +117,60 @@ body {
     transition: background-color 0.15s ease;
 }
 
-.thanh-nhap button:hover {
+.todo-form button:hover {
     background-color: var(--primary-dark);
 }
 
-.thanh-nhap button:focus-visible {
+.todo-form button:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
-.danh-sach {
+.todo-list {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.danh-sach li {
+.todo-list li {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 15px 24px;
     border-bottom: 1px dashed var(--divider);
-    cursor: pointer;
     transition: background-color 0.15s ease;
 }
 
-.danh-sach li:last-child {
+.todo-list li:last-child {
     border-bottom: none;
 }
 
-.danh-sach li:hover {
+.todo-list li:hover {
     background-color: rgba(109, 40, 217, 0.03);
 }
 
-.danh-sach li:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: -2px;
+.todo-toggle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
-.o-kiem {
+.todo-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.todo-checkbox {
     flex: 0 0 20px;
     width: 20px;
     height: 20px;
@@ -168,7 +183,7 @@ body {
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.o-kiem::after {
+.todo-checkbox::after {
     content: "";
     width: 5px;
     height: 9px;
@@ -178,16 +193,16 @@ body {
     opacity: 0;
 }
 
-li.done .o-kiem {
+li.done .todo-checkbox {
     border-color: var(--primary);
     background-color: var(--primary);
 }
 
-li.done .o-kiem::after {
+li.done .todo-checkbox::after {
     opacity: 1;
 }
 
-.ten-viec {
+.todo-text {
     flex: 1;
     min-width: 0;
     color: var(--text);
@@ -196,12 +211,12 @@ li.done .o-kiem::after {
     overflow-wrap: anywhere;
 }
 
-li.done .ten-viec {
+li.done .todo-text {
     color: var(--done-text);
     text-decoration: line-through;
 }
 
-.nut-xoa {
+.delete-btn {
     flex-shrink: 0;
     padding: 5px 12px;
     border: none;
@@ -215,16 +230,16 @@ li.done .ten-viec {
     transition: background-color 0.15s ease;
 }
 
-.nut-xoa:hover {
+.delete-btn:hover {
     background-color: var(--delete-hover);
 }
 
-.nut-xoa:focus-visible {
+.delete-btn:focus-visible {
     outline: 2px solid var(--delete-text);
     outline-offset: 2px;
 }
 
-.chan-trang {
+.todo-footer {
     margin: 0;
     padding: 14px 24px 18px;
     color: var(--muted);
@@ -237,19 +252,19 @@ li.done .ten-viec {
         padding: 16px;
     }
 
-    .ung-dung > header,
-    .thanh-nhap,
-    .danh-sach li,
-    .chan-trang {
+    .todo-app > header,
+    .todo-form,
+    .todo-list li,
+    .todo-footer {
         padding-left: 16px;
         padding-right: 16px;
     }
 
-    .thanh-nhap {
+    .todo-form {
         gap: 8px;
     }
 
-    .thanh-nhap button {
+    .todo-form button {
         padding: 11px 16px;
     }
 }
@@ -265,30 +280,31 @@ li.done .ten-viec {
         --border: #475569;
         --divider: #3B2A63;
         --focus-ring: rgba(196, 181, 253, 0.3);
+        --shadow: rgba(0, 0, 0, 0.5);
     }
 
     body {
         background: radial-gradient(circle at top, #1E1B4B 0%, var(--page-bg) 70%);
     }
 
-    .thanh-nhap input {
+    .todo-form input {
         background-color: #1F2937;
     }
 
-    .thanh-nhap input:focus {
+    .todo-form input:focus {
         border-color: #A78BFA;
     }
 
-    .o-kiem {
+    .todo-checkbox {
         background-color: #1F2937;
         border-color: #64748B;
     }
 
-    .danh-sach li:hover {
+    .todo-list li:hover {
         background-color: rgba(167, 139, 250, 0.08);
     }
 
-    .danh-sach li:focus-visible {
+    .todo-toggle:focus-visible {
         outline-color: #C4B5FD;
     }
 }
