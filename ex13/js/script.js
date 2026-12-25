@@ -6,12 +6,12 @@ function dinhDangHaiChuSo(n) {
 }
 
 function taoAnhSo(chuSo) {
-    return `<img src="images/${dinhDangHaiChuSo(chuSo)}.gif" alt="" width="40" height="52">`;
+    return `<img src="images/${dinhDangHaiChuSo(chuSo)}.gif" alt="" width="40" height="52" decoding="async">`;
 }
 
 function taoAnhHaiCham(dangAn) {
     const lop = dangAn ? 'colon is-hidden' : 'colon';
-    return `<img class="${lop}" src="images/haicham.gif" alt="" width="40" height="52">`;
+    return `<img class="${lop}" src="images/haicham.gif" alt="" width="40" height="52" decoding="async">`;
 }
 
 function layLoiChao(gio) {
