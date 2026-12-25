@@ -1,15 +1,15 @@
-const formDangKy = document.querySelector('.the-dk');
+const formDangKy = document.querySelector('.register-form');
 
-const oHoTen = document.getElementById('ho-ten');
+const oHoTen = document.getElementById('full-name');
 const oEmail = document.getElementById('email');
-const oMatKhau = document.getElementById('mat-khau');
-const oXacNhan = document.getElementById('xac-nhan-mat-khau');
+const oMatKhau = document.getElementById('password');
+const oXacNhan = document.getElementById('confirm-password');
 
-const tbHoTen = document.getElementById('thong-bao-ho-ten');
-const tbEmail = document.getElementById('thong-bao-email');
-const tbMatKhau = document.getElementById('thong-bao-mat-khau');
-const tbXacNhan = document.getElementById('thong-bao-xac-nhan-mat-khau');
-const oKetQua = document.getElementById('ket-qua-dang-ky');
+const tbHoTen = document.getElementById('full-name-msg');
+const tbEmail = document.getElementById('email-msg');
+const tbMatKhau = document.getElementById('password-msg');
+const tbXacNhan = document.getElementById('confirm-password-msg');
+const oKetQua = document.getElementById('register-result');
 
 const MAU_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -82,12 +82,12 @@ const cacTruong = [
 function hienThiKetQua(oNhap, oThongBao, thongBaoLoi) {
     const hopLe = thongBaoLoi === '';
 
-    oNhap.classList.toggle('loi', !hopLe);
-    oNhap.classList.toggle('ok', hopLe);
+    oNhap.classList.toggle('is-invalid', !hopLe);
+    oNhap.classList.toggle('is-valid', hopLe);
     oNhap.setAttribute('aria-invalid', hopLe ? 'false' : 'true');
 
-    oThongBao.classList.toggle('loi', !hopLe);
-    oThongBao.classList.toggle('ok', hopLe);
+    oThongBao.classList.toggle('is-invalid', !hopLe);
+    oThongBao.classList.toggle('is-valid', hopLe);
     oThongBao.textContent = hopLe ? '✓ Hợp lệ' : `✗ ${thongBaoLoi}`;
 }
 

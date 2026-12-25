@@ -39,7 +39,7 @@ main {
     max-width: 560px;
 }
 
-.the-dk {
+.register-form {
     width: 100%;
     max-width: 560px;
     padding: 28px 32px 32px;
@@ -49,7 +49,7 @@ main {
     box-shadow: var(--shadow);
 }
 
-.the-dk h1 {
+.register-form h1 {
     margin: 0 0 6px;
     font-size: 26px;
     font-weight: 700;
@@ -57,10 +57,14 @@ main {
     color: var(--heading);
 }
 
-.mo-ta {
+.form-subtitle {
     margin: 0 0 22px;
     font-size: 14px;
     color: var(--muted);
+}
+
+.required-mark {
+    color: var(--error);
 }
 
 .field {
@@ -97,49 +101,49 @@ main {
 }
 
 .field input:focus {
-    outline: none;
+    outline: 2px solid transparent;
     border-color: var(--primary);
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-.field input.loi {
+.field input.is-invalid {
     border-color: var(--error);
     background: var(--error-bg);
 }
 
-.field input.loi:focus {
+.field input.is-invalid:focus {
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
 }
 
-.field input.ok {
+.field input.is-valid {
     border-color: var(--success);
     background: var(--surface);
 }
 
-.field input.ok:focus {
+.field input.is-valid:focus {
     border-color: var(--success);
     box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
 }
 
-.tb {
+.field-message {
     margin-top: 5px;
     font-size: 13px;
     line-height: 1.4;
 }
 
-.tb:empty {
+.field-message:empty {
     display: none;
 }
 
-.tb.loi {
+.field-message.is-invalid {
     color: var(--error);
 }
 
-.tb.ok {
+.field-message.is-valid {
     color: var(--success);
 }
 
-.the-dk button[type="submit"] {
+.register-form button[type="submit"] {
     width: 100%;
     margin-top: 8px;
     padding: 13px 16px;
@@ -154,20 +158,20 @@ main {
     transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
-.the-dk button[type="submit"]:hover {
+.register-form button[type="submit"]:hover {
     background: var(--primary-dark);
 }
 
-.the-dk button[type="submit"]:active {
+.register-form button[type="submit"]:active {
     transform: translateY(1px);
 }
 
-.the-dk button[type="submit"]:focus-visible {
+.register-form button[type="submit"]:focus-visible {
     outline: 3px solid rgba(194, 65, 12, 0.35);
     outline-offset: 2px;
 }
 
-.ket-qua {
+.form-result {
     margin: 14px 0 0;
     font-size: 14px;
     font-weight: 600;
@@ -175,7 +179,7 @@ main {
     color: var(--success);
 }
 
-.ket-qua:empty {
+.form-result:empty {
     display: none;
 }
 
@@ -185,23 +189,24 @@ main {
         align-items: flex-start;
     }
 
-    .the-dk {
+    .register-form {
         padding: 22px 18px 24px;
         border-radius: 10px;
     }
 
-    .the-dk h1 {
+    .register-form h1 {
         font-size: 22px;
     }
 
     .field input,
-    .the-dk button[type="submit"] {
+    .register-form button[type="submit"] {
         font-size: 16px;
     }
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
+        color-scheme: dark;
         --heading: #fdba74;
         --page-bg: #1c1917;
         --page-glow: #292524;
@@ -218,27 +223,23 @@ main {
         --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
-    :root {
-        color-scheme: dark;
-    }
-
     .field input:hover {
         border-color: #fb923c;
     }
 
-    .field input.ok {
+    .field input.is-valid {
         background: #1f2937;
     }
 
-    .field input.ok:focus {
+    .field input.is-valid:focus {
         box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
     }
 
-    .field input.loi:focus {
+    .field input.is-invalid:focus {
         box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
     }
 
-    .the-dk button[type="submit"]:focus-visible {
+    .register-form button[type="submit"]:focus-visible {
         outline-color: rgba(251, 146, 60, 0.55);
     }
 }
