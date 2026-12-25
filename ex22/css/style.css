@@ -138,3 +138,42 @@ body.dark-theme .theme-toggle::after {
     opacity: 0.85;
     transition: color 0.3s ease;
 }
+
+.theme-toggle:hover {
+    filter: brightness(0.95);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.info-card:hover {
+    border-color: var(--accent);
+}
+
+@media (max-width: 540px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .top-bar h1 {
+        font-size: 20px;
+    }
+
+    .info-card {
+        padding: 15px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .theme-toggle,
+    .theme-toggle::after,
+    .info-card,
+    .info-card h2,
+    .info-card p,
+    .status-note {
+        transition: none;
+    }
+}
