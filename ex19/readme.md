@@ -5,7 +5,7 @@
 Trang giới thiệu du lịch Mũi Né, dùng HTML5 và CSS3 thuần, không dùng JavaScript hay tài nguyên ngoài:
 
 - `<article class="bai-viet">` dùng CSS Grid `grid-template-columns: 300px 1fr; gap: 28px; align-items: start`, max-width 880px, đặt giữa nền kem nhạt kèm quầng sáng radial màu vàng rất nhẹ.
-- Cột trái là ảnh `.hero-image` `images/muine.jpg` (600×800, hiển thị đúng tỷ lệ 300×400), `alt="Đồi cát Mũi Né"`, bo góc 8px, đổ bóng.
+- Cột trái là ảnh `.hero-image` `images/muine.jpg` (600×800, hiển thị đúng tỷ lệ 300×400), `alt="Đồi cát Mũi Né"`, `decoding="async"`, bo góc 8px, đổ bóng.
 - Cột phải `.right-column` gồm tiêu đề `<h1>Mũi Né – Huyền bí và quyến rũ</h1>` và khung nội dung `.noi-dung`.
 - Tiêu đề dùng font serif (Palatino), cỡ 28px, đậm, màu vàng đồng `#C9A227`, đổ bóng chữ `text-shadow: 1px 1px 0 #ffffff, 2px 2px 4px rgba(0, 0, 0, 0.25)`.
 - Khung `.noi-dung` có nền trắng, padding 20px, viền `2px dashed #E07B00`, bo góc 8px; hai đoạn văn cỡ 15px, `line-height: 1.85`, căn đều hai bên.
