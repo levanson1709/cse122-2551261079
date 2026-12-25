@@ -23,26 +23,28 @@
 
         <section class="form-section" aria-label="Tra cứu lịch theo ngày tháng năm">
             <h2 class="visually-hidden" id="tieu-de-tra-cuu">Tra cứu lịch</h2>
-            <form id="formlich" novalidate aria-labelledby="tieu-de-tra-cuu">
+            <form id="formlich" novalidate aria-labelledby="tieu-de-tra-cuu" aria-describedby="form-hint">
                 <div class="form-field">
-                    <label for="ngay">Ngày</label>
-                    <input type="number" id="ngay" name="ngay" min="1" max="31" placeholder="Ngày" inputmode="numeric" aria-describedby="error-message" aria-required="true" required>
+                    <label for="ngay">Ngày <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="number" id="ngay" name="ngay" min="1" max="31" step="1" placeholder="Ngày" inputmode="numeric" aria-required="true" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="thang">Tháng</label>
-                    <input type="number" id="thang" name="thang" min="1" max="12" placeholder="Tháng" inputmode="numeric" aria-describedby="error-message" aria-required="true" required>
+                    <label for="thang">Tháng <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="number" id="thang" name="thang" min="1" max="12" step="1" placeholder="Tháng" inputmode="numeric" aria-required="true" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="nam">Năm</label>
-                    <input type="number" id="nam" name="nam" min="1900" max="2100" placeholder="Năm" inputmode="numeric" aria-describedby="error-message" aria-required="true" required>
+                    <label for="nam">Năm <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="number" id="nam" name="nam" min="1900" max="2100" step="1" placeholder="Năm" inputmode="numeric" aria-required="true" required>
                 </div>
 
                 <button type="submit">In lịch</button>
             </form>
 
-            <p class="error-message" id="error-message" role="alert" aria-live="polite"></p>
+            <p class="form-hint" id="form-hint">Các trường có dấu <span class="required-mark" aria-hidden="true">*</span> là bắt buộc (Năm từ 1900 đến 2100).</p>
+            <p class="error-message" id="error-message" role="alert" aria-live="assertive"></p>
+            <p class="visually-hidden" id="status-message" role="status" aria-live="polite"></p>
         </section>
     </main>
 

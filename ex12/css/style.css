@@ -8,6 +8,7 @@
     --border: #CCCCCC;
     --input-border: #94A3B8;
     --text: #1F2937;
+    --muted-text: #475569;
     --error: #B91C1C;
     --error-ring: rgba(185, 28, 28, 0.18);
     --focus-ring: rgba(21, 101, 192, 0.2);
@@ -107,6 +108,18 @@ body {
     text-align: center;
 }
 
+.required-mark {
+    color: var(--error);
+}
+
+.form-hint {
+    margin: 8px 2px 0;
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+}
+
 #formlich input {
     width: 64px;
     padding: 8px 6px;
@@ -135,9 +148,14 @@ body {
 }
 
 #formlich input:focus {
-    outline: none;
+    outline: 2px solid transparent;
     border-color: var(--blue);
     box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+#formlich input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
 }
 
 #formlich button:hover {
@@ -205,6 +223,7 @@ body {
         --border: #334155;
         --input-border: #475569;
         --text: #E5E7EB;
+        --muted-text: #94A3B8;
         --error: #FCA5A5;
         --error-ring: rgba(252, 165, 165, 0.25);
         --focus-ring: rgba(96, 165, 250, 0.35);
