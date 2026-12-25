@@ -30,6 +30,7 @@ function taoMucCongViec(congViec, viTri) {
     nutXoa.type = 'button';
     nutXoa.className = 'nut-xoa';
     nutXoa.textContent = 'Xoá';
+    nutXoa.setAttribute('aria-label', `Xoá việc: ${congViec.ten}`);
 
     muc.append(oKiem, tenViec, nutXoa);
     return muc;
