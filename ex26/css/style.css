@@ -1,0 +1,32 @@
+:root {
+    --club-card-max-width: 720px;
+    --focus-outline: #198754;
+}
+
+.club-card {
+    max-width: var(--club-card-max-width);
+}
+
+.form-field label {
+    cursor: pointer;
+}
+
+.form-group .form-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.form-control:focus-visible,
+.radio:focus-visible,
+.check:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 2px;
+}
+
+@media (max-width: 576px) {
+    .club-card .card-body {
+        padding: 1.25rem;
+    }
+}
