@@ -1,0 +1,29 @@
+:root {
+    --grades-card-max-width: 960px;
+    --focus-outline: #0d6efd;
+}
+
+.card {
+    max-width: var(--grades-card-max-width);
+    margin: 0 auto;
+}
+
+.table td,
+.table th {
+    white-space: nowrap;
+}
+
+.pagination .page-link {
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pagination .page-link:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 2px;
+}
+
+@media (max-width: 576px) {
+    .card-body {
+        padding: 1.25rem;
+    }
+}
