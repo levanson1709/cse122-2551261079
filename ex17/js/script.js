@@ -11,7 +11,7 @@ const tbMatKhau = document.getElementById('password-msg');
 const tbXacNhan = document.getElementById('confirm-password-msg');
 const oKetQua = document.getElementById('register-result');
 
-const MAU_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MAU_EMAIL = /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
 
 function kiemTraHoTen(giaTri) {
     const hoTen = giaTri.trim();
@@ -43,6 +43,9 @@ function kiemTraEmail(giaTri) {
     if (phan[0] === '') {
         return 'Email không hợp lệ (thiếu phần tên trước @)';
     }
+    if (phan[0].startsWith('.') || phan[0].endsWith('.') || phan[0].includes('..')) {
+        return 'Email không hợp lệ (phần tên trước @ không đúng định dạng)';
+    }
     if (phan[1] === '') {
         return 'Email không hợp lệ (thiếu tên miền)';
     }
@@ -55,6 +58,9 @@ function kiemTraEmail(giaTri) {
 function kiemTraMatKhau(giaTri) {
     if (giaTri === '') {
         return 'Mật khẩu không được để trống';
+    }
+    if (giaTri.trim() === '') {
+        return 'Mật khẩu không được chỉ gồm khoảng trắng';
     }
     if (giaTri.length < 6) {
         return 'Mật khẩu phải có ít nhất 6 ký tự';
@@ -102,9 +108,7 @@ cacTruong.forEach((truong) => {
         oKetQua.textContent = '';
         kiemTraTruong(truong);
 
-        const dangSuaMatKhau = truong.oNhap === oMatKhau;
-        const dangSuaXacNhan = truong.oNhap === oXacNhan;
-        if ((dangSuaMatKhau || dangSuaXacNhan) && oXacNhan.value !== '') {
+        if (truong.oNhap === oMatKhau && oXacNhan.value !== '') {
             kiemTraTruong(cacTruong[3]);
         }
     });
