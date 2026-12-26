@@ -51,7 +51,8 @@ ex17/
 | Gửi rỗng | Bấm Đăng ký khi cả 4 ô trống | Báo lỗi cả 4 trường, focus về Họ và tên |
 | Họ tên < 2 ký tự | Nhập `A` | Báo `✗ Họ và tên phải có ít nhất 2 ký tự` |
 | Email thiếu `@` / tên miền | Nhập `an.nv` hoặc `an.nv@` | Báo rõ thiếu `@` hoặc thiếu tên miền |
-| Mật khẩu < 6 ký tự | Nhập `12345` | Báo `✗ Mật khẩu phải có ít nhất 6 ký tự` |
+| Email sai cấu trúc | Nhập `an..nv@tlu.edu.vn`, `an.nv@tlu..vn`, `an.nv@tlu.12` | Bị chặn bởi regex chặt, báo lỗi định dạng cụ thể |
+| Mật khẩu < 6 ký tự / toàn khoảng trắng | Nhập `12345` hoặc 6 dấu cách | Báo `✗ Mật khẩu phải có ít nhất 6 ký tự` hoặc không được chỉ gồm khoảng trắng |
 | Xác nhận lệch | Nhập khác Mật khẩu hoặc sửa lại Mật khẩu | Tự động cập nhật lỗi không khớp |
 | Hợp lệ toàn bộ | Điền đúng cả 4 trường và bấm Đăng ký | Hiện `✓ Đăng ký thành công!`, không tải lại trang |
 
