@@ -1,0 +1,44 @@
+:root {
+    --card-image-height: 180px;
+    --card-hover-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+    --focus-outline: #0d6efd;
+}
+
+.card-img-top {
+    height: var(--card-image-height);
+    object-fit: cover;
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body .btn-outline {
+    margin-top: auto;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
